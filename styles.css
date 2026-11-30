@@ -19,7 +19,9 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Reserve the scrollbar's space, so freezing scrolling for a moment (while a link's scroll animation
+   runs) never changes the page width. */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 
 body {
   margin: 0;
@@ -276,7 +278,11 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin: 0 0 18px;
 }
 
+/* The frame (not the <img>) holds the 4:5 shape, so the space is reserved before the photo
+   downloads. An unloaded <img> has no height, which made the page jump when it arrived. */
 .about-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
   border-radius: var(--radius-card);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -284,8 +290,10 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .about-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
@@ -296,6 +304,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   }
 
   .about-photo {
+    width: 100%;
     max-width: 280px;
     margin: 0 auto;
     order: -1;

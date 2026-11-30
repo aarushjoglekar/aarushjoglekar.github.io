@@ -3,12 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }</script>
+<script>
+if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+// Opening a link like /#work: keep the #section out of the address bar while the page loads, so the
+// browser's own jump can't fight the scroll animation. script.js puts it back once it has landed.
+(function () {
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    window.__deepLinkHash = location.hash;
+    history.replaceState(null, '', location.pathname + location.search);
+    // Safety net: if script.js never picks the link up, hand it back to the browser.
+    setTimeout(function () { if (!window.__deepLinkHandled) location.hash = window.__deepLinkHash; }, 6000);
+  }
+})();
+</script>
 <title>Aarush Joglekar</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 
@@ -234,6 +247,7 @@
             </div>
             <div class="project-links">
               <a href="https://drive.google.com/file/d/1qslapN2OdLguiAwxJ6Q7JbSkQ6wpEaIJ/view?usp=sharing" target="_blank" rel="noopener" class="project-link-btn accent">Poster</a>
+              <a href="https://drive.google.com/file/d/19vaeuHzPwmEf8Egsq62gxYEj-Q6_r80d/view?usp=sharing" target="_blank" rel="noopener" class="project-link-btn">Demo</a>
               <a href="https://github.com/aarushjoglekar/Stryker" target="_blank" rel="noopener" class="project-link-btn">GitHub</a>
             </div>
           </div>
@@ -334,6 +348,6 @@
 
 </main>
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=19"></script>
 </body>
 </html>
