@@ -32,7 +32,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
       <li><a href="#" data-scroll-to="about">About</a></li>
       <li><a href="#" data-scroll-to="experience">Experience</a></li>
       <li><a href="#" data-scroll-to="work">Projects</a></li>
-      <li><a href="#" data-scroll-to="beyond">Music</a></li>
+      <li><a href="#" data-scroll-to="music">Music</a></li>
       <li><a href="#" data-scroll-to="contact">Contact</a></li>
     </ul>
     <button class="menu-toggle" aria-label="Toggle menu">
@@ -220,7 +220,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
               sound is based on how fast the keys are pressed). I rebuilt the RoboPianist environment
               from scratch in the MuJoCo simulator, implemented the DroQ RL algorithm in PyTorch,
               optimized training with CUDA, torch.compile, and batched critics, and evaluated
-              train loops with F1 (note accuracy) and RMSE (dynamics accuracy).
+              train loops with F1 (note accuracy) and RMSE (dynamics accuracy). I then implemented a velocity-based controller and benchmarked it against a position-based controller for expressive dynamic playing.
             </p>
             <div class="project-tags">
               <span>Reinforcement Learning</span><span>Robotics</span><span>MuJoCo</span>
@@ -275,7 +275,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
     </div>
   </section>
 
-  <section id="beyond" class="section alt">
+  <section id="music" class="section alt">
     <div class="section-inner">
       <p class="section-num">04.</p>
       <h2>Music</h2>
@@ -348,6 +348,6 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 
 </main>
 
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>
