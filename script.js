@@ -11,9 +11,20 @@ const loadType = (performance.getEntriesByType('navigation')[0] || {}).type || '
 // People who ask their device for less motion get jumps instead of glides.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// Old links keep working: /#work (the old name for Projects) still lands on the Projects section.
+const sectionAliases = { work: 'projects' };
+const decodeId = (hash) => {
+  try {
+    return decodeURIComponent(String(hash || '').replace(/^#/, ''));
+  } catch (e) {
+    return '';
+  }
+};
+const findSection = (id) => (id ? document.getElementById(id) || document.getElementById(sectionAliases[id] || '') : null);
+
 function restoreScrollPosition() {
   // Only put people back where they were on a reload or back/forward. On a fresh visit (like
-  // opening a /#work link) an old saved position would override the place they're headed.
+  // opening a /#projects link) an old saved position would override the place they're headed.
   if (loadType !== 'reload' && loadType !== 'back_forward') return;
   if (visitorHasScrolled) return;
   const saved = sessionStorage.getItem('scrollY');
@@ -25,14 +36,14 @@ function restoreScrollPosition() {
 restoreScrollPosition();
 window.addEventListener('load', restoreScrollPosition);
 
-// Opening a link like /#work (index.html moves the #work out of the address bar while the page
+// Opening a link like /#music (index.html moves the #music out of the address bar while the page
 // loads, so the browser doesn't jump on its own). From the top, glide down to that section:
 //   1. While the glide runs (about a second) the page ignores scrolling, so a stray scroll or
 //      trackpad swipe can't leave it stuck partway. A timer (glide length + a small margin)
 //      always ends the glide and gives scrolling back, even if the browser is struggling.
 //   2. Then keep the section lined up while fonts and images finish loading, and hand control
 //      back to the visitor the moment they scroll.
-//   3. Finally put the #work back in the address bar.
+//   3. Finally put the #music back in the address bar.
 const deepLinkHash = window.__deepLinkHash || '';
 
 function putHashBackInUrl() {
@@ -43,12 +54,13 @@ function landOnDeepLink() {
   if (!deepLinkHash) return;
   window.__deepLinkHandled = true;
 
-  let target = null;
-  try {
-    target = document.getElementById(decodeURIComponent(deepLinkHash.slice(1)));
-  } catch (e) { /* malformed link: ignore it */ }
+  const id = decodeId(deepLinkHash);
+  const target = id === 'top' ? null : findSection(id); // #top just means "the top of the page"
   if (!target) {
-    putHashBackInUrl();
+    // Nothing to scroll to. Put the link back only once the page has finished loading, so the
+    // browser doesn't jump to the section called "top" (which sits just below the nav bar).
+    if (document.readyState === 'complete') putHashBackInUrl();
+    else window.addEventListener('load', putHashBackInUrl, { once: true });
     return;
   }
 
@@ -142,12 +154,59 @@ window.addEventListener('pagehide', () => {
   sessionStorage.setItem('scrollY', String(window.scrollY));
 });
 
-const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
+// Keep your place when the window width changes. Resizing re-wraps the text, so the page gets
+// taller or shorter and the same scroll offset would suddenly show different content. We remember
+// which element sits near the top of the screen (and how far down), then after a width change
+// scroll so that element is back where it was.
+let anchorEl = null;
+let anchorTop = 0;
+let anchorWidth = window.innerWidth;
+let anchorQueued = false;
 
-menuToggle.addEventListener('click', () => {
-  nav.classList.toggle('open');
+function captureAnchor() {
+  anchorQueued = false;
+  if (window.scrollY < 4) { anchorEl = null; return; } // at the very top, stay at the top
+  const el = document.elementFromPoint(window.innerWidth / 2, 96);
+  if (!el || el === document.documentElement || el === document.body) { anchorEl = null; return; }
+  anchorEl = el;
+  anchorTop = el.getBoundingClientRect().top;
+}
+
+function queueAnchorCapture() {
+  if (anchorQueued) return;
+  anchorQueued = true;
+  requestAnimationFrame(captureAnchor);
+}
+
+window.addEventListener('scroll', queueAnchorCapture, { passive: true });
+window.addEventListener('load', queueAnchorCapture);
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth === anchorWidth) return; // height-only change (e.g. mobile address bar)
+  anchorWidth = window.innerWidth;
+  if (scrollAnimation || !anchorEl || !anchorEl.isConnected) { queueAnchorCapture(); return; }
+  const delta = anchorEl.getBoundingClientRect().top - anchorTop;
+  if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
+  queueAnchorCapture();
 });
+
+// On phones the nav can wrap onto two rows, so it slides away while scrolling down and returns
+// when scrolling up. On wider screens it stays put.
+const siteNav = document.querySelector('.site-nav');
+const compactNav = window.matchMedia('(max-width: 720px)');
+let lastNavY = window.scrollY;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const goingDown = y > lastNavY + 4;
+  const goingUp = y < lastNavY - 4;
+  if (siteNav && compactNav.matches) {
+    if (goingDown && y > 120) siteNav.classList.add('nav-hidden');
+    else if (goingUp || y <= 120) siteNav.classList.remove('nav-hidden');
+  } else if (siteNav) {
+    siteNav.classList.remove('nav-hidden');
+  }
+  if (goingDown || goingUp) lastNavY = y;
+}, { passive: true });
 
 // Smooth scroll that re-aims at the section's *current* position every frame. The browser's
 // built-in smooth scroll fixes its destination when you click, so on a first visit (fonts and
@@ -196,16 +255,20 @@ function scrollToTarget(target) {
   frame = requestAnimationFrame(step);
 }
 
-document.querySelectorAll('[data-scroll-to]').forEach((link) => {
+// Every in-page link (href="#projects" and so on) glides instead of jumping, and never puts
+// #section in the address bar. A bare href="#" (a placeholder link) just does nothing.
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (e) => {
     e.preventDefault();
+    const id = decodeId(link.getAttribute('href'));
+    if (!id) return;
     visitorHasScrolled = true;
-    const targetId = link.getAttribute('data-scroll-to');
-    const target = targetId === 'top' ? document.body : document.getElementById(targetId);
+    const target = id === 'top' ? document.body : findSection(id);
     if (target) scrollToTarget(target);
-    nav.classList.remove('open');
   });
 });
+
+// ---------- Music: hover to play ----------
 
 if ('mediaSession' in navigator) {
   // Prevent hardware media keys (AirPods button, keyboard media keys, etc.) from
@@ -329,29 +392,34 @@ document.querySelectorAll('.music-card').forEach((card) => {
   }
 });
 
-const expTabs = document.querySelectorAll('.exp-tab');
-const expPanels = document.querySelectorAll('.exp-panel');
+// ---------- Technical binder tabs ----------
 
-expTabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    const target = tab.getAttribute('data-exp');
+document.querySelectorAll('[data-tabs]').forEach((root) => {
+  const tabs = root.querySelectorAll('[data-tab]');
+  const panels = root.querySelectorAll('[data-panel]');
 
-    expTabs.forEach((t) => {
-      t.classList.toggle('active', t === tab);
-      t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-    });
-
-    expPanels.forEach((panel) => {
-      panel.classList.toggle('active', panel.getAttribute('data-exp-panel') === target);
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const chosen = tab.getAttribute('data-tab');
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-panel') !== chosen;
+      });
     });
   });
 });
+
+// ---------- Project cards: clicking anywhere on a card opens its main link ----------
 
 document.querySelectorAll('[data-card-href]').forEach((card) => {
   const openCard = () => window.open(card.getAttribute('data-card-href'), '_blank', 'noopener');
 
   card.addEventListener('click', (e) => {
-    if (e.target.closest('a')) return; // let the Demo/GitHub buttons handle their own link
+    if (e.target.closest('a')) return; // let the Demo/GitHub links handle their own click
     openCard();
   });
 
@@ -362,3 +430,24 @@ document.querySelectorAll('[data-card-href]').forEach((card) => {
     }
   });
 });
+
+// Match the nav to whatever section is underneath it: dark bar over dark sections, cream elsewhere.
+(() => {
+  const nav = document.querySelector('.site-nav');
+  const darkSections = document.querySelectorAll('section.dark');
+  if (!nav || !darkSections.length) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const line = nav.getBoundingClientRect().bottom - 1;
+    const overDark = [...darkSections].some((s) => {
+      const r = s.getBoundingClientRect();
+      return r.top <= line && r.bottom > line;
+    });
+    nav.classList.toggle('on-dark', overDark);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();

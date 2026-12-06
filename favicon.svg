@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#1a2740"/>
-  <text x="32" y="43" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="30" fill="#faf8f3" text-anchor="middle">AJ</text>
+  <rect width="64" height="64" rx="14" fill="#141821"/>
+  <text x="27" y="43" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="29" fill="#F5F2EA" text-anchor="middle">AJ</text>
+  <circle cx="50" cy="41" r="3.6" fill="#FF7A2F"/>
 </svg>

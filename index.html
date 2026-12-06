@@ -20,334 +20,389 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 <title>Aarush Joglekar</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body>
 
-<header class="site-header">
-  <nav class="nav">
-    <a href="#" class="logo" data-scroll-to="top">AJ</a>
-    <ul class="nav-links">
-      <li><a href="#" data-scroll-to="about">About</a></li>
-      <li><a href="#" data-scroll-to="experience">Experience</a></li>
-      <li><a href="#" data-scroll-to="work">Projects</a></li>
-      <li><a href="#" data-scroll-to="music">Music</a></li>
-      <li><a href="#" data-scroll-to="contact">Contact</a></li>
-    </ul>
-    <button class="menu-toggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
+<!-- NAV -->
+<header class="site-nav">
+  <a href="#top" class="logo" aria-label="Aarush Joglekar, back to top">AJ<span>.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a class="text-link" href="#robotics">Robotics</a>
+    <a class="text-link" href="#projects">Projects</a>
+    <a class="text-link" href="#experience">Experience</a>
+    <a class="text-link" href="#mission">Mission Robotics</a>
+    <a class="text-link" href="#music">Music</a>
+    <a class="text-link" href="#contact">Contact</a>
   </nav>
 </header>
 
-<main id="top">
+<main>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <p class="kicker">HEY, I'M</p>
-        <h1>Aarush Joglekar!</h1>
-        <p class="tagline">I like building things in AI, robotics, and music that push me to learn something new.</p>
-        <p class="hero-desc">
-          Hi, I'm Aarush! I'm a junior at Homestead High School passionate about AI, robotics,
-          computer vision, and how they can be used to help people. I also love exploring music
-          &mdash; I've played the piano for 11 years, but I can't
-          stop finding the most random ways to make music. I'm always looking for new ways to
-          combine the things I love.
-        </p>
-        <div class="hero-actions">
-          <div class="hero-btn-row">
-            <a href="#" class="pill-btn filled" data-scroll-to="work">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"/>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-              See My Work
-            </a>
-            <a href="#" class="pill-btn outline" data-scroll-to="contact">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="M3 7l9 6 9-6"/>
-              </svg>
-              Get In Touch
-            </a>
-          </div>
-          <div class="social-links">
-            <a href="https://github.com/aarushjoglekar" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.4c0-1 .1-1.5-.5-2.1 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.6 1.9 5.5 2.2 5.5 2.2a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.1 8.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.6 2.1V19"/>
-              </svg>
-            </a>
-            <a href="https://www.youtube.com/@aarushjoglekar" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="5" width="20" height="14" rx="4"/>
-                <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/>
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/aarushjoglekar/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3"/>
-                <line x1="7" y1="10.5" x2="7" y2="17"/>
-                <circle cx="7" cy="6.7" r="0.6" fill="currentColor" stroke="none"/>
-                <line x1="11.2" y1="10.5" x2="11.2" y2="17"/>
-                <path d="M11.2 13.2a2 2 0 0 1 4 0V17"/>
-              </svg>
-            </a>
-          </div>
-        </div>
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Cupertino, CA · Homestead High School</p>
+      <h1>Aarush<br>Joglekar</h1>
+      <p class="lead">Hi, I'm Aarush! I'm a junior at Homestead High School, and VP of Development for FRC Team 670. I research and build machine learning systems, and I'm curious about how AI and robots can help people.</p>
+      <div class="hero-actions">
+        <a href="#robotics" class="btn btn-solid">See the robotics work</a>
+        <a href="#projects" class="btn btn-outline">See my projects</a>
+      </div>
+      <div class="social-row">
+        <a class="text-link" href="https://github.com/aarushjoglekar" target="_blank" rel="noopener">GitHub</a>
+        <a class="text-link" href="https://www.youtube.com/@aarushjoglekar" target="_blank" rel="noopener">YouTube</a>
+        <a class="text-link" href="https://www.linkedin.com/in/aarushjoglekar/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-  </section>
-
-  <section id="about" class="section">
-    <div class="section-inner">
-      <p class="section-num">01.</p>
-      <h2>About Me</h2>
-      <div class="about-grid">
-      <div class="about-text">
-        <p>
-          Hi, I&rsquo;m Aarush! I&rsquo;m a junior at Homestead High School in Cupertino,
-            and VP of Development for our FRC robotics team (former Software Lead). I work on
-            leading the team to build competitive robots and mentoring other students. Beyond the
-            leadership side, I design control systems and implement complex algorithms: a Kalman
-            filter that fuses vision and drivebase readings for pose estimation, a shoot-on-the-move
-            algorithm that adjusts for robot motion without a turret.
-          </p>
-          <p>
-            Designing and implementing these systems is what led me toward AI &amp; machine
-            learning. The robots I work on are great at executing what they're programmed for,
-            but I&rsquo;m curious on how they can act intelligently in dynamic, unpredictable
-            situations. This curiosity led me to the ML Cluster at the UC Davis COSMOS program,
-            and the AI4ALL program at Stanford HAI, where I gained hands-on experience with model
-            architectures, deep learning, and real world AI applications. I&rsquo;ve since built
-            on that foundation, applying what I learned to my own projects at the intersection of
-            robotics, AI, and music.
-          </p>
-          <p>
-            Music, in fact, has been a part of my life for a long time. I&rsquo;ve played the
-            piano for 11 years, completed Certificate of Merit Level 10, and last year I performed
-            as a soloist at Carnegie Hall&rsquo;s Weill Recital Hall. That background is why music
-            shows up in my projects &mdash; like <i>Motiva</i>, which teaches a robotic hand to
-            play piano with dynamic control, and <i>HandHarmony</i>, an app that turns finger
-            movements into melodies.
-          </p>
-          <p>
-            Beyond building these systems myself, I want to share my excitement with others. As
-            Vice President of the Cupertino Teen Advisory Council, I designed, planned, and
-            co-taught &ldquo;Mission Robotics&rdquo;, a full day hands-on workshop providing 20
-            middle schoolers exposure to high school robotics, problem-solving, and teamwork.
-            Seeing the event come to life was incredibly rewarding, and I&rsquo;m so excited to
-            run it again this year.
-          </p>
-          <p>
-            Whether it&rsquo;s robotics, AI, or music, I&rsquo;m always looking to learn. If
-            you&rsquo;re working on anything in these areas, or would just like to chat,
-            I&rsquo;d love to hear from you.
-          </p>
-      </div>
-      <div class="about-photo">
-        <img src="assets/aarush.jpeg" alt="Aarush Joglekar">
-      </div>
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <img src="assets/aarush.jpeg" alt="Portrait of Aarush Joglekar">
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="experience" class="section alt">
-    <div class="section-inner">
-      <p class="section-num">02.</p>
-      <h2>Experience</h2>
-      <div class="exp-tabs">
-        <div class="exp-tab-list" role="tablist" aria-label="Experience">
-          <button class="exp-tab active" role="tab" aria-selected="true" data-exp="0">FRC Robotics</button>
-          <button class="exp-tab" role="tab" aria-selected="false" data-exp="1">UC Davis COSMOS</button>
-          <button class="exp-tab" role="tab" aria-selected="false" data-exp="2">Stanford AI4ALL</button>
-          <button class="exp-tab" role="tab" aria-selected="false" data-exp="3">Teen Advisory Council</button>
-        </div>
-        <div class="exp-panels">
-          <div class="exp-panel active" data-exp-panel="0">
-            <h3>VP Development <span class="exp-at">@ FRC Robotics Team 670</span></h3>
-            <p class="exp-meta">August 2024 &ndash; Present &middot; Formerly Software Lead (May 2025 &ndash; April 2026)</p>
+<!-- ROBOTICS -->
+<section id="robotics" class="dark robotics">
+  <div class="wrap">
+
+    <!-- Intro + featured video -->
+    <div class="robotics-top">
+      <div class="robotics-intro">
+        <p class="eyebrow">01 · Robotics</p>
+        <h2>FRC Team 670</h2>
+        <p class="robotics-copy">VP Development since May 2026, and Software Lead from May 2025 to April 2026. Designing and implementing control algorithms, iterating on them in simulation, and validating and tuning them on the physical robot.</p>
+      </div>
+      <div class="videos-featured">
+        <div class="tile tile-featured tile-video"><video controls preload="metadata" playsinline poster="assets/robotics/demos/shoot_on_the_move_poster.jpg"><source src="assets/robotics/demos/shoot_on_the_move_web.mp4" type="video/mp4"></video></div>
+        <div class="video-title">Shoot-on-the-move demo</div>
+        <div class="video-desc">The robot shoots while driving, adjusting alignment to account for robot velocity.</div>
+      </div>
+    </div>
+
+    <!-- More demos -->
+    <div class="videos-row">
+      <div>
+        <div class="tile tile-video"><video controls preload="metadata" playsinline poster="assets/robotics/demos/custom_shooter_control_algorithm_test_poster.jpg"><source src="assets/robotics/demos/custom_shooter_control_algorithm_test_web.mp4" type="video/mp4"></video></div>
+        <div class="video-side-title">Custom shooter control algorithm test</div>
+      </div>
+      <div>
+        <div class="tile tile-video"><video controls preload="metadata" playsinline poster="assets/robotics/demos/fast_align_testing_poster.jpg?v=3"><source src="assets/robotics/demos/fast_align_testing_web.mp4" type="video/mp4"></video></div>
+        <div class="video-side-title">Fast auto-align testing (PID<sup>2</sup>)</div>
+      </div>
+      <div>
+        <div class="tile tile-video"><video controls preload="metadata" playsinline poster="assets/robotics/demos/autonomous_auto_align_demo_poster.jpg"><source src="assets/robotics/demos/autonomous_auto_align_demo_web.mp4" type="video/mp4"></video></div>
+        <div class="video-side-title">Align-to-position in autonomous routine</div>
+      </div>
+    </div>
+
+    <!-- Technical binder -->
+    <div class="binder-head">
+      <div class="binder-head-title">
+        <p class="eyebrow">The technical binder</p>
+        <h3>The algorithms, written up</h3>
+      </div>
+    </div>
+
+    <div class="binder" data-tabs>
+      <div class="binder-tabs" role="tablist" aria-label="Algorithms">
+        <button type="button" class="binder-tab is-active" role="tab" aria-selected="true" data-tab="0"><span class="binder-num">01</span>Custom shooter velocity control</button>
+        <button type="button" class="binder-tab" role="tab" aria-selected="false" data-tab="1"><span class="binder-num">02</span>Kalman filter for pose estimation</button>
+        <button type="button" class="binder-tab" role="tab" aria-selected="false" data-tab="2"><span class="binder-num">03</span>Shoot-on-the-move</button>
+        <button type="button" class="binder-tab" role="tab" aria-selected="false" data-tab="3"><span class="binder-num">04</span>Auto-align to score</button>
+      </div>
+      <div class="binder-panels">
+
+        <div class="binder-panel" role="tabpanel" data-panel="0">
+          <div class="binder-text">
+            <p class="binder-tag">Control</p>
+            <h4>Custom shooter velocity control</h4>
+            <p>A hybrid shooter controller that holds a steady velocity and recovers quickly between rapid shots.</p>
+            <p class="binder-role"><strong>My Role:</strong> Designed, tested, and iterated over four versions of the algorithm.</p>
             <ul>
-              <li><strong>Localization &amp; Vision:</strong> Implemented a Kalman Filter fusing drivebase and vision inputs to resolve sensor noise and produce reliable pose estimates. Created the vision pipeline with PhotonVision to detect AprilTags.</li>
-              <li><strong>Control Systems:</strong> Developed a custom control loop to maintain shooter speed across shots using PID, Feedforward, and BangBang. Designed a shoot-on-the-move algorithm compensating shot trajectory for robot motion without a turret.</li>
-              <li><strong>Technical Leadership:</strong> Directed development and code architecture. Awarded Innovation in Control and Quality awards at FRC regional competitions. Nominated by team for the FIRST Leadership Award.</li>
+              <li>PID with feedforward holds the flywheel at its target velocity.</li>
+              <li>Bang-bang control restores speed quickly after each shot. It uses separate thresholds for approaching and leaving the target velocity, which allows a higher bang gain (kBang) without overshoot.</li>
+              <li>Compared voltage-based and current-based control, and built the final version on current.</li>
+              <li>Result: the flywheel maintains its velocity while shooting, with 95% accuracy at 20 balls per second.</li>
+            </ul>
+            <a class="binder-link" href="https://docs.google.com/presentation/d/1O-So5RBMXes0mWGhGnTmXwFAFTMyVqPYkr1RWSjaXg4/edit?slide=id.g3cc8a10c917_0_0#slide=id.g3cc8a10c917_0_0" target="_blank" rel="noopener">Read the four iterations in the technical binder →</a>
+          </div>
+          <div class="binder-preview binder-preview-img"><img src="assets/robotics/algorithms/custom_shooter_velocity_control.png" width="984" height="612" loading="lazy" decoding="async" alt="Plot of target versus motor velocity through one shot, with a table of the goal and control method for each phase: PID plus feedforward to hold speed, then a high-current burst to recover"></div>
+        </div>
+
+        <div class="binder-panel" role="tabpanel" data-panel="1" hidden>
+          <div class="binder-text">
+            <p class="binder-tag">State estimation</p>
+            <h4>Kalman filter for pose estimation</h4>
+            <p>Sensor fusion that combines drivetrain odometry with camera measurements into a reliable pose estimate.</p>
+            <p class="binder-role"><strong>My Role:</strong> Implemented the filter and collaborated to tune standard deviation constants.</p>
+            <ul>
+              <li>Drivetrain odometry predicts the robot's pose between loops, but it drifts as wheels slip and small errors add up.</li>
+              <li>AprilTag measurements from the cameras correct that drift. Each one is weighted by how much it should be trusted, for example based on robot speed.</li>
+              <li>The filter handles camera latency by applying each measurement at the time its frame was captured, not when it arrived.</li>
+              <li>Result: a reliable pose estimate used in auto-aligns and autonomous pathfollowing</li>
             </ul>
           </div>
-          <div class="exp-panel" data-exp-panel="1">
-            <h3>Machine Learning Cluster <span class="exp-at">@ UC Davis COSMOS</span></h3>
-            <p class="exp-meta">July 2025</p>
+          <div class="binder-preview binder-preview-img binder-preview-sq"><img src="assets/robotics/algorithms/kalman_filter.png" width="936" height="778" loading="lazy" decoding="async" alt="Diagram of a robot driving a curved path: drive odometry drifts away from the true path, vision estimates are jittery but follow it, and fusing them in a Kalman filter gives a reliable pose estimate"></div>
+        </div>
+
+        <div class="binder-panel" role="tabpanel" data-panel="2" hidden>
+          <div class="binder-text">
+            <p class="binder-tag">Algorithm</p>
+            <h4>Shoot-on-the-move</h4>
+            <p>A shot solver that predicts where to aim so the robot can keep scoring while it drives. Works on robots with or without a turret.</p>
+            <p class="binder-role"><strong>My Role:</strong> Designed the algorithm and collaborated with teammates to implement it.</p>
             <ul>
-              <li><strong>Hands-On ML:</strong> Participated in an immersive 4-week Machine Learning Cluster; 20+ hours/week of hands-on lab experience with model architectures, deep learning, GPU management, and model evaluation.</li>
-              <li><strong>Stryker Action Prediction Project:</strong> Collaborated in a 4-person team to develop a fine-tuned ViT (vision transformer). Mentored by UC Davis professors Hamed Pirsiavash and Ali Moghimi, and PhD/graduate TAs.</li>
+              <li>Aiming straight at the hub misses, because the robot's own velocity carries the fuel an extra distance during its flight.</li>
+              <li>The solver estimates that extra displacement from the interpolated flight time and the robot's velocity, shifts the aim point to cancel it, and repeats until the target position converges.</li>
+              <li>Result: ability to quickly escape defense or clear the way for a teammate while continuing to shoot</li>
+            </ul>
+            <a class="binder-link" href="https://docs.google.com/presentation/d/1O-So5RBMXes0mWGhGnTmXwFAFTMyVqPYkr1RWSjaXg4/edit?slide=id.g3cd6a06f140_0_0#slide=id.g3cd6a06f140_0_0" target="_blank" rel="noopener">Read the full algorithm details in the technical binder →</a>
+          </div>
+          <div class="binder-figs">
+            <img src="assets/robotics/algorithms/shoot_on_the_move_1.png" width="474" height="454" loading="lazy" decoding="async" alt="Diagram: aiming straight at the hub, the robot's velocity carries the fuel an extra distance past the hub, so the shot lands off target">
+            <img src="assets/robotics/algorithms/shoot_on_the_move_2.png" width="474" height="454" loading="lazy" decoding="async" alt="Diagram: aiming before the hub so the extra displacement carries the fuel into the hub; repeating the calculation converges on the right aim point">
+          </div>
+        </div>
+
+        <div class="binder-panel" role="tabpanel" data-panel="3" hidden>
+          <div class="binder-text">
+            <p class="binder-tag">Control</p>
+            <h4>Auto-align to score</h4>
+            <p>Auto-align routines that line the robot up to score. One version built to drive to a scoring position in 2025 (REEFSCAPE), and another built to rotationally align to a target in 2026 (REBUILT).</p>
+            <p class="binder-role"><strong>My Role:</strong> Designed and implemented the 2025 routine; designed and helped tune the 2026 routine.</p>
+            <ul>
+              <li>2025 (REEFSCAPE): the robot drove to a target pose. A reliable pose estimate was not available yet (later implemented a Kalman filter). Instead, each vision reading is trusted fully, and between readings the robot applies the change measured by the drivetrain.
+                <ul>
+                  <li>Result: reliable auto-align used in autonomous routines and tele-op scoring</li>
+                </ul>
+              </li>
+              <li>2026 (REBUILT): the robot turns to the angle needed to shoot at the hub. Adding a P<sup>2</sup> term to the PID controller aligns faster than PID alone. The error is scaled before squaring, so the term amplifies large errors while having little effect near the target.
+                <ul>
+                  <li>Result: increase in auto-align speed from ~1.5s to ~0.5s</li>
+                </ul>
+              </li>
             </ul>
           </div>
-          <div class="exp-panel" data-exp-panel="2">
-            <h3>AI4ALL Program <span class="exp-at">@ Stanford HAI</span></h3>
-            <p class="exp-meta">June 2025</p>
-            <ul>
-              <li><strong>Applied AI:</strong> Completed a 2-week Stanford HAI program covering computer vision, robotics, NLP, medical AI, and AI ethics.</li>
-              <li><strong>Satellite Poverty Detection:</strong> Collaborated on a computer vision pipeline to extract poverty indicators from satellite imagery of Uganda.</li>
-            </ul>
+          <div class="binder-figs">
+            <figure>
+              <img src="assets/robotics/algorithms/auto_align_2025.png" width="474" height="454" loading="lazy" decoding="async" alt="Diagram of the 2025 auto-align: the robot drives from a starting position to a target position; each vision reading is trusted fully, and between readings the drivetrain's change in position is added">
+              <figcaption>2025 (REEFSCAPE)</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/robotics/algorithms/auto_align_2026.png" width="474" height="454" loading="lazy" decoding="async" alt="Diagram of the 2026 auto-align: the robot turns toward the hub; far from the target angle the P squared term turns hard, close to it the term eases off and the normal P term finishes the alignment">
+              <figcaption>2026 (REBUILT)</figcaption>
+            </figure>
           </div>
-          <div class="exp-panel" data-exp-panel="3">
-            <h3>Vice President <span class="exp-at">@ Cupertino Teen Advisory Council</span></h3>
-            <p class="exp-meta">May 2024 &ndash; Present &middot; VP since January 2026, formerly Webmaster</p>
-            <ul>
-              <li><strong>Mission Robotics: </strong>Designed, planned, and co-taught a full-day hands-on workshop giving 20 middle-school students exposure to robotics, problem-solving, and teamwork.</li>
-              <li><strong>Gateway To Learning: </strong>Co-organized a math activity booth during the Silicon Valley Fall Festival.</li>
-              <li><strong>S4 Competition: </strong>Conducted competitor study sessions for the S4 Science competition, and helped run the judging sessions and awards ceremony.</li>
-            </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Awards -->
+    <p class="eyebrow">Awards &amp; recognition</p>
+    <h3 class="awards-title">What the team and I have earned</h3>
+    <div class="awards">
+      <div class="award award-feature">
+        <div class="award-kind">Individual</div>
+        <div class="award-name">FIRST Leadership Award</div>
+        <p>Nominated for technical leadership, initiative &amp; creativity, and community STEM mentorship.</p>
+      </div>
+      <div class="award">
+        <div class="award-kind">Team · Half Moon Bay, 2026</div>
+        <div class="award-name">Innovation in Control</div>
+        <p>Awarded for innovative control algorithms in autonomous path following, vision-based localization, and shooter controls.</p>
+      </div>
+      <div class="award">
+        <div class="award-kind">Team · Sacramento, 2026</div>
+        <div class="award-name">Quality Award</div>
+        <p>Awarded for a robust robot design and fabrication, and a custom-designed gearbox.</p>
+      </div>
+      <div class="award">
+        <div class="award-kind">Team · CalGames, 2026</div>
+        <div class="award-name">CalGames Finalist</div>
+        <p>Captain of Alliance 2, finalists at the offseason event.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects">
+  <div class="wrap">
+    <p class="eyebrow">02 · Projects</p>
+    <h2 class="h2-spaced">Selected projects</h2>
+    <div class="project-grid">
+
+      <article class="project-card" data-card-href="https://drive.google.com/file/d/1EzZKjInUfn7SLFbLMmjwvvL-Gip2RN3H/view?usp=sharing" role="link" tabindex="0" aria-label="Motiva: open the demo">
+        <div class="project-media"><img src="assets/projects/motiva.png" alt="Motiva: a simulated robotic hand playing piano" loading="lazy"></div>
+        <div class="project-body">
+          <div class="project-year">2026</div>
+          <div class="project-title">Motiva</div>
+          <p>A simulated robotic hand that learns to play piano with dynamics. Rebuilt RoboPianist in MuJoCo with DroQ reinforcement learning in PyTorch, and benchmarked a velocity-based with a position-based controller for dynamics.</p>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/1EzZKjInUfn7SLFbLMmjwvvL-Gip2RN3H/view?usp=sharing" target="_blank" rel="noopener">Demo</a>
+            <a href="https://github.com/aarushjoglekar/Motiva" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-card-href="https://drive.google.com/file/d/1tIZBVOsYYksAM4a6rcwcV6qfdQL5X5Ct/view?usp=sharing" role="link" tabindex="0" aria-label="HandHarmony: open the demo">
+        <div class="project-media"><img src="assets/projects/handharmony.png" alt="HandHarmony: tracking finger placement in real time" loading="lazy"></div>
+        <div class="project-body">
+          <div class="project-year">2026</div>
+          <div class="project-title">HandHarmony</div>
+          <p>Real-time app that tracks finger placement via computer vision, classifies fingerings patterns, and plays corresponding notes over a whistled baseline in ChucK/ChAI.</p>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/1tIZBVOsYYksAM4a6rcwcV6qfdQL5X5Ct/view?usp=sharing" target="_blank" rel="noopener">Demo</a>
+            <a href="https://github.com/aarushjoglekar/HandHarmony" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-card-href="https://drive.google.com/file/d/1qslapN2OdLguiAwxJ6Q7JbSkQ6wpEaIJ/view?usp=sharing" role="link" tabindex="0" aria-label="Stryker: open the poster">
+        <div class="project-media"><img src="assets/projects/stryker.png" alt="Stryker: action prediction on a soccer clip" loading="lazy"></div>
+        <div class="project-body">
+          <div class="project-year">2025</div>
+          <div class="project-title">Stryker</div>
+          <p>Fine-tuned DINOv2 vision transformer for multi-class action prediction in 60-second soccer clips. Trained with DDP, evaluated with F1. Collaborated in a team of 4.</p>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/1qslapN2OdLguiAwxJ6Q7JbSkQ6wpEaIJ/view?usp=sharing" target="_blank" rel="noopener">Poster</a>
+            <a href="https://drive.google.com/file/d/19vaeuHzPwmEf8Egsq62gxYEj-Q6_r80d/view?usp=sharing" target="_blank" rel="noopener">Demo</a>
+            <a href="https://github.com/aarushjoglekar/Stryker" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience">
+  <div class="wrap">
+    <p class="eyebrow">03 · Experience</p>
+    <h2 class="h2-spaced">Research programs and leadership</h2>
+
+    <div class="exp-row exp-row-first">
+      <div class="exp-when">July 2025<br>4 weeks</div>
+      <div class="exp-body">
+        <div class="exp-title">Machine Learning Cluster, UC Davis COSMOS</div>
+        <p>80+ hours of hands-on ML lab work, mentored by UC Davis professors and PhDs. Collaborated in a four-person team on a computer vision project and presented at the closing symposium.</p>
+      </div>
+      <div class="exp-tag">Vision · PyTorch</div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-when">June 2025<br>2 weeks</div>
+      <div class="exp-body">
+        <div class="exp-title">AI4ALL Program, Stanford HAI</div>
+        <p>Computer vision, robotics, NLP, medical AI and AI ethics. Collaborated on a satellite imagery pipeline for poverty indicators in Uganda.</p>
+      </div>
+      <div class="exp-tag">AI Applications · Ethics</div>
+    </div>
+
+    <div class="exp-row exp-row-last">
+      <div class="exp-when">May 2024 – now<br>VP since Jan 2026</div>
+      <div class="exp-body">
+        <div class="exp-title">Vice President, Cupertino Teen Advisory Council</div>
+        <p>Founded Mission Robotics and co-organized a math booth for the Silicon Valley Fall Festival. Facilitated competitor study sessions and judging for the S4 Science Competition.</p>
+      </div>
+      <div class="exp-tag"><a class="text-link" href="#mission">See Mission Robotics ↓</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION ROBOTICS -->
+<section id="mission" class="mission">
+  <div class="wrap mission-inner">
+    <div class="mission-copy">
+      <p class="eyebrow">04 · Mission Robotics</p>
+      <h2>Teaching robotics to 48 middle schoolers</h2>
+      <p class="mission-text">As Vice President of the Cupertino Teen Advisory Council, I founded and co-taught Mission Robotics: a full-day workshop introducing 48 middle schoolers to high school robotics.</p>
+      <p class="mission-text">Students CAD designs in Onshape, assemble gear contraptions, create autonomous routines in a robot simulator, and watch a live robot demo!</p>
+      <p class="mission-text">In the first year, we ran the program for 20 students at the Cupertino Library. This year, we did a curriculum re-design and scaled up to 48 students.</p>
+    </div>
+    <div class="mission-side">
+      <div class="mission-main">
+        <div class="mission-photo"><img src="assets/missionrobotics/lesson.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Teaching a Mission Robotics lesson on autonomous paths to a room of middle schoolers"></div>
+        <div class="mission-video"><video controls preload="metadata" playsinline poster="assets/missionrobotics/competition_poster.jpg?v=2"><source src="assets/missionrobotics/competition_web.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="mission-extras">
+        <div class="mission-extra"><img src="assets/missionrobotics/assembly.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A student-built gear and bearing assembly on a blue plate"></div>
+        <div class="mission-extra"><img src="assets/missionrobotics/demo.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="The demo robot, with red foam balls loaded and a blue funnel beside it"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="dark music">
+  <div class="wrap music-inner">
+    <div class="music-copy">
+      <p class="eyebrow">05 · Music</p>
+      <h2>My love for music</h2>
+      <p class="music-text">I love exploring music. I've played the piano for 11 years (check out my <a href="https://www.youtube.com/@aarushjoglekar" target="_blank" rel="noopener">YouTube Channel</a>), and I've also played the alto saxophone, the clarinet, and the oboe. I can't stop finding the most random ways to make music — check out these highlights!</p>
+      <a class="music-link" href="https://www.youtube.com/@aarushjoglekar" target="_blank" rel="noopener">Watch on YouTube →</a>
+    </div>
+    <div class="music-tiles">
+
+      <div class="music-card">
+        <div id="audio-hint" class="audio-hint" role="status" aria-live="polite">
+          <svg class="audio-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7"/>
+          </svg>
+          <span>Click anywhere on the page to enable sound</span>
+        </div>
+        <div class="music-embed">
+          <video class="music-video" poster="assets/music/ocarina_cosmos/ocarina_cosmos_poster.jpg?v=2" preload="metadata" playsinline loop>
+            <source src="assets/music/ocarina_cosmos/ocarina_cosmos.mp4" type="video/mp4">
+          </video>
+          <div class="music-play-hint">
+            <span class="music-play-hint-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg></span>
+            <span class="music-play-hint-label">Hover to play</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="work" class="section">
-    <div class="section-inner">
-      <p class="section-num">03.</p>
-      <h2>Projects</h2>
-      <div class="project-list">
-        <div class="project-card featured" data-card-href="https://drive.google.com/file/d/1EzZKjInUfn7SLFbLMmjwvvL-Gip2RN3H/view?usp=sharing" role="link" tabindex="0">
-          <div class="project-content">
-            <div class="project-meta">
-              <span class="project-year">2026</span>
-            </div>
-            <h3><i>Motiva: </i>Robotic Piano-Playing with Dynamics</h3>
-            <p>
-              A simulated dexterous robot hand learning to play the piano with dynamic control (how loud the
-              sound is based on how fast the keys are pressed). I rebuilt the RoboPianist environment
-              from scratch in the MuJoCo simulator, implemented the DroQ RL algorithm in PyTorch,
-              optimized training with CUDA, torch.compile, and batched critics, and evaluated
-              train loops with F1 (note accuracy) and RMSE (dynamics accuracy). I then implemented a velocity-based controller and benchmarked it against a position-based controller for expressive dynamic playing.
-            </p>
-            <div class="project-tags">
-              <span>Reinforcement Learning</span><span>Robotics</span><span>MuJoCo</span>
-            </div>
-            <div class="project-links">
-              <a href="https://drive.google.com/file/d/1EzZKjInUfn7SLFbLMmjwvvL-Gip2RN3H/view?usp=sharing" target="_blank" rel="noopener" class="project-link-btn accent">Demo</a>
-              <a href="https://github.com/aarushjoglekar/Motiva" target="_blank" rel="noopener" class="project-link-btn">GitHub</a>
-            </div>
-          </div>
-          <div class="project-media">
-            <img src="assets/projects/motiva.png" alt="Motiva simulated hand playing piano in MuJoCo" loading="lazy">
-          </div>
-        </div>
-
-        <div class="project-card" data-card-href="https://drive.google.com/file/d/1qslapN2OdLguiAwxJ6Q7JbSkQ6wpEaIJ/view?usp=sharing" role="link" tabindex="0">
-          <div class="project-content">
-            <div class="project-meta">
-              <span class="project-year">2025</span>
-            </div>
-            <h3><i>Stryker: </i>Action Prediction in 60s Soccer Clips</h3>
-            <p>Fine-tuned a ViT (vision transformer) based on Meta's DINOv2, pre-processed data, optimized training with DDP, evaluated model performance with F1.</p>
-            <div class="project-tags">
-              <span>Computer Vision</span><span>ViT</span><span>PyTorch</span>
-            </div>
-            <div class="project-links">
-              <a href="https://drive.google.com/file/d/1qslapN2OdLguiAwxJ6Q7JbSkQ6wpEaIJ/view?usp=sharing" target="_blank" rel="noopener" class="project-link-btn accent">Poster</a>
-              <a href="https://drive.google.com/file/d/19vaeuHzPwmEf8Egsq62gxYEj-Q6_r80d/view?usp=sharing" target="_blank" rel="noopener" class="project-link-btn">Demo</a>
-              <a href="https://github.com/aarushjoglekar/Stryker" target="_blank" rel="noopener" class="project-link-btn">GitHub</a>
-            </div>
-          </div>
-        </div>
-        <div class="project-card" data-card-href="https://drive.google.com/file/d/1tIZBVOsYYksAM4a6rcwcV6qfdQL5X5Ct/view?usp=sharing" role="link" tabindex="0">
-          <div class="project-content">
-            <div class="project-meta">
-              <span class="project-year">2026</span>
-            </div>
-            <h3><i>HandHarmony:</i> Gesture-Based Musical Accompaniment</h3>
-            <p>A real-time audio app that tracks finger placement, classifies fingerings, and plays corresponding notes over a whistled baseline. Programmed with ChucK/ChAI.</p>
-            <div class="project-tags">
-              <span>Computer Vision</span><span>Interactive AI</span>
-            </div>
-            <div class="project-links">
-              <a href="https://drive.google.com/file/d/1tIZBVOsYYksAM4a6rcwcV6qfdQL5X5Ct/view?usp=sharing" target="_blank" rel="noopener" class="project-link-btn accent">Demo</a>
-              <a href="https://github.com/aarushjoglekar/HandHarmony" target="_blank" rel="noopener" class="project-link-btn">GitHub</a>
-            </div>
-          </div>
-          <div class="project-media">
-            <img src="assets/projects/handharmony.png" alt="HandHarmony real-time fingering-tracking app" loading="lazy">
+      <div class="music-card">
+        <div class="music-embed">
+          <video class="music-video" poster="assets/music/kraken_music/kraken_music_poster.jpg" preload="metadata" playsinline loop>
+            <source src="assets/music/kraken_music/kraken_music.mp4" type="video/mp4">
+          </video>
+          <div class="music-play-hint">
+            <span class="music-play-hint-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg></span>
+            <span class="music-play-hint-label">Hover to play</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="music" class="section alt">
-    <div class="section-inner">
-      <p class="section-num">04.</p>
-      <h2>Music</h2>
-      <p class="section-intro">
-        I love exploring music. I've played the piano for 11 years (check out my
-        <a href="https://www.youtube.com/@aarushjoglekar" target="_blank" rel="noopener" class="text-link">YouTube Channel</a>),
-        and I've also played the alto saxophone, the clarinet, and the oboe. I can't stop
-        finding the most random ways to make music &mdash; check out some highlights below!
-      </p>
-      <div class="music-highlights">
-        <div class="music-card">
-          <div id="audio-hint" class="audio-hint" role="status" aria-live="polite">
-            <svg class="audio-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
-              <path d="M16.5 8.5a5 5 0 0 1 0 7"/>
-            </svg>
-            <span>Click anywhere on the page to enable sound</span>
-          </div>
-          <div class="music-embed">
-            <video
-              class="music-video"
-              poster="assets/music/ocarina_cosmos/ocarina_cosmos_poster.jpg?v=2"
-              preload="metadata"
-              playsinline
-              loop>
-              <source src="assets/music/ocarina_cosmos/ocarina_cosmos.mp4" type="video/mp4">
-            </video>
-            <div class="music-play-hint">
-              <span class="music-play-hint-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5v14l11-7L8 5Z"/>
-                </svg>
-              </span>
-              <span class="music-play-hint-label">Hover to play</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="music-card">
-          <div class="music-embed">
-            <video
-              class="music-video"
-              poster="assets/music/kraken_music/kraken_music_poster.jpg"
-              preload="metadata"
-              playsinline
-              loop>
-              <source src="assets/music/kraken_music/kraken_music.mp4" type="video/mp4">
-            </video>
-            <div class="music-play-hint">
-              <span class="music-play-hint-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5v14l11-7L8 5Z"/>
-                </svg>
-              </span>
-              <span class="music-play-hint-label">Hover to play</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="section contact-section">
-    <div class="section-inner">
-      <p class="section-num">05.</p>
-      <h2>Contact Me</h2>
-      <p class="contact-copy">I'd love to connect! Feel free to email me at <span class="contact-email">aarush (dot) joglekar (at) gmail (dot) com</span></p>
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap contact-inner">
+    <div class="contact-title">
+      <p class="eyebrow">06 · Contact</p>
+      <h2>Let's Connect</h2>
     </div>
-  </section>
+    <div class="contact-copy">
+      <p>I'd love to connect! Feel free to email me at</p>
+      <p class="contact-email">aarush (dot) joglekar (at) gmail (dot) com</p>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<script src="script.js?v=20"></script>
+<script src="script.js?v=25"></script>
 </body>
 </html>
