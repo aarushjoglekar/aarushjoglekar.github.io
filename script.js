@@ -11,8 +11,6 @@ const loadType = (performance.getEntriesByType('navigation')[0] || {}).type || '
 // People who ask their device for less motion get jumps instead of glides.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Old links keep working: /#work (the old name for Projects) still lands on the Projects section.
-const sectionAliases = { work: 'projects' };
 const decodeId = (hash) => {
   try {
     return decodeURIComponent(String(hash || '').replace(/^#/, ''));
@@ -20,11 +18,11 @@ const decodeId = (hash) => {
     return '';
   }
 };
-const findSection = (id) => (id ? document.getElementById(id) || document.getElementById(sectionAliases[id] || '') : null);
+const findSection = (id) => (id ? document.getElementById(id) : null);
 
 function restoreScrollPosition() {
   // Only put people back where they were on a reload or back/forward. On a fresh visit (like
-  // opening a /#projects link) an old saved position would override the place they're headed.
+  // opening a /#work link) an old saved position would override the place they're headed.
   if (loadType !== 'reload' && loadType !== 'back_forward') return;
   if (visitorHasScrolled) return;
   const saved = sessionStorage.getItem('scrollY');
@@ -255,7 +253,7 @@ function scrollToTarget(target) {
   frame = requestAnimationFrame(step);
 }
 
-// Every in-page link (href="#projects" and so on) glides instead of jumping, and never puts
+// Every in-page link (href="#work" and so on) glides instead of jumping, and never puts
 // #section in the address bar. A bare href="#" (a placeholder link) just does nothing.
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (e) => {
