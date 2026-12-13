@@ -449,3 +449,19 @@ document.querySelectorAll('[data-card-href]').forEach((card) => {
   window.addEventListener('resize', queue);
   update();
 })();
+
+/* Score viewer: zoom buttons for the scrollable sheet music */
+(function () {
+  const pane = document.querySelector('.piece-score-scroll');
+  if (!pane) return;
+  const img = pane.querySelector('.piece-pages');
+  let zoom = 100;
+  document.querySelectorAll('.piece-zoom').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      zoom = Math.min(300, Math.max(100, zoom + Number(btn.dataset.zoom) * 50));
+      const cx = (pane.scrollLeft + pane.clientWidth / 2) / img.clientWidth;
+      img.style.width = zoom + '%';
+      pane.scrollLeft = cx * img.clientWidth - pane.clientWidth / 2;
+    });
+  });
+})();

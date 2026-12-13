@@ -127,11 +127,30 @@ h2 {
 .logo span { color: var(--accent); }
 .nav-links {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px 28px;
   font-size: 15px;
   font-weight: 500;
 }
+
+/* GitHub icon in the nav */
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-left: 4px;
+  border: 1.5px solid var(--line-3);
+  border-radius: 50%;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.nav-icon:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); transform: translateY(-1px); }
+.nav-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site-nav.on-dark .nav-icon { border-color: var(--dark-line-2); }
+.site-nav.on-dark .nav-icon:hover { background: var(--dark-text); border-color: var(--dark-text); color: var(--ink); }
 
 /* ============================================================
    Buttons
@@ -591,8 +610,43 @@ h3 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 600; }
 .music-copy h2 { font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: 0; }
 .music-text { margin-top: 18px; max-width: 520px; font-size: 17px; color: var(--dark-text-2); }
 .music-text a { color: var(--accent-bright); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.music-link { display: inline-block; margin-top: 22px; font-weight: 600; color: var(--accent-bright); }
-.music-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Original composition: performance video + score */
+.music-piece { flex: 1 1 100%; margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.music-piece-head { grid-column: 1; grid-row: 1; max-width: 640px; }
+.music-piece-kicker { font-family: var(--mono, inherit); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); }
+.music-piece-head h3 { margin-top: 8px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.1; color: var(--dark-text, #fff); }
+.music-piece-head p:last-child { margin-top: 12px; font-size: 17px; color: var(--dark-text-2); }
+.music-piece-media { display: contents; }
+.piece-video { grid-column: 1; grid-row: 2; margin-top: 26px; display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink-card); border: 1px solid var(--dark-line); border-radius: 12px; }
+.piece-score { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-radius: 12px; border: 1px solid var(--dark-line); background: var(--ink-card); }
+.piece-score-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--dark-line); font-size: 14px; color: var(--dark-text-2); }
+.piece-score-title { font-weight: 600; letter-spacing: 0.04em; }
+.piece-score-tools { display: flex; align-items: center; gap: 8px; }
+.piece-zoom { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--dark-line-2, var(--dark-line)); background: transparent; color: var(--dark-text); font: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
+.piece-zoom:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+.piece-score-scroll { position: relative; flex: 1 1 0; min-height: 0; overflow: auto; background: #fff; overscroll-behavior: contain; }
+.piece-score-scroll:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -2px; }
+.piece-pages { width: 100%; }
+.piece-score-scroll img { display: block; width: 100%; max-width: none; height: auto; }
+.piece-score-scroll img + img { margin-top: 6px; border-top: 1px solid #d8d8d8; }
+@media (max-width: 720px) {
+  .music-piece { grid-template-columns: 1fr; }
+  .piece-score { grid-column: 1; grid-row: auto; align-self: auto; height: 480px; margin-top: 20px; }
+}
+
+/* Full-width performance photo under the copy + clips */
+.music-photo { flex: 1 1 100%; margin: 16px 0 0; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--dark-line); }
+.music-photo img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 68%; }
+.music-photo figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 36px 20px 14px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: #fff;
+  background: linear-gradient(to top, rgba(10,12,18,0.72), rgba(10,12,18,0));
+}
+@media (max-width: 720px) {
+  .music-photo img { aspect-ratio: 4 / 3; object-position: 30% 60%; }
+}
 
 .music-tiles { flex: 1 1 440px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px; }
 .music-card { position: relative; flex: 1 1 200px; max-width: 260px; min-width: 0; }
@@ -733,6 +787,8 @@ h3 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 600; }
     white-space: nowrap;
   }
   .nav-links::-webkit-scrollbar { display: none; }
+  .nav-icon { width: 30px; height: 30px; }
+  .nav-icon svg { width: 17px; height: 17px; }
   .binder-panel { padding: 28px 24px; }
 
   /* Music clips become a swipeable row. (The extra top padding leaves room for the tooltip.) */
@@ -753,3 +809,9 @@ h3 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 600; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Standalone project pages (e.g. /motiva) */
+.page-section { padding-top: 28px; padding-bottom: var(--section-y); }
+.back-link { display: inline-block; font-size: 15px; font-weight: 600; color: var(--accent); }
+.back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.page-title { margin-top: 32px; text-align: center; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.02; font-weight: 700; letter-spacing: -0.01em; }
