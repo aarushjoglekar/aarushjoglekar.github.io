@@ -885,3 +885,28 @@ img.results-media { background: #fff; }
   .outline { display: none; }
   .article-section > :not(.results-wrap) { margin-left: auto; margin-right: auto; }
 }
+
+/* Viewer pop-up (video and/or poster, side by side when both) */
+body.modal-open { overflow: hidden; }
+.viewer { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
+.viewer::backdrop { background: rgba(10, 12, 18, 0.88); }
+.viewer[open] { display: flex; align-items: center; justify-content: center; }
+.viewer-inner { width: min(1100px, 92vw); max-height: 94vh; overflow: auto; }
+.viewer.viewer-two .viewer-inner { width: min(1500px, 95vw); }
+.viewer-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+.viewer-title { margin-right: auto; font-family: var(--display); font-size: 18px; font-weight: 600; }
+.viewer-close { flex: 0 0 auto; width: 40px; height: 40px; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 50%; background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.viewer-close:hover { background: #fff; color: var(--ink); }
+.viewer-close:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+.viewer-body { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.viewer.viewer-two .viewer-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.viewer-pane[hidden] { display: none; }
+.viewer-video { display: block; width: 100%; max-height: 80vh; background: #000; border-radius: 12px; }
+.viewer-poster { aspect-ratio: 16 / 9; overflow: auto; border-radius: 12px; background: #0b0e14; }
+.viewer:not(.viewer-two) .viewer-poster { aspect-ratio: auto; max-height: 80vh; }
+.viewer-poster img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.viewer-poster.zoomed img { width: 1920px; max-width: none; cursor: zoom-out; }
+.viewer-hint { margin-top: 8px; font-size: 13px; text-align: center; color: rgba(255,255,255,0.65); }
+@media (max-width: 900px) {
+  .viewer.viewer-two .viewer-body { grid-template-columns: minmax(0, 1fr); }
+}

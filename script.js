@@ -470,3 +470,62 @@ document.querySelectorAll('[data-card-href]').forEach((card) => {
     });
   });
 })();
+
+// ---------- Viewer: a pop-up for a video, a poster, or both side by side ----------
+(() => {
+  const viewer = document.getElementById('viewer');
+  if (!viewer) return;
+  const video = viewer.querySelector('.viewer-video');
+  const videoPane = viewer.querySelector('.viewer-pane-video');
+  const posterPane = viewer.querySelector('.viewer-pane-poster');
+  const posterBox = viewer.querySelector('.viewer-poster');
+  const posterImg = posterBox.querySelector('img');
+  const titleEl = viewer.querySelector('.viewer-title');
+  let opener = null;
+
+  const open = (el) => {
+    const d = el.dataset;
+    const hasVideo = !!d.viewerVideo, hasPoster = !!d.viewerPoster;
+    opener = el;
+    titleEl.textContent = d.viewerTitle || '';
+    videoPane.hidden = !hasVideo;
+    posterPane.hidden = !hasPoster;
+    viewer.classList.toggle('viewer-two', hasVideo && hasPoster);
+    if (hasVideo) video.src = d.viewerVideo;
+    if (hasPoster) posterImg.src = d.viewerPoster;
+    posterBox.classList.remove('zoomed');
+    posterBox.scrollTo(0, 0);
+    document.body.classList.add('modal-open');
+    if (typeof viewer.showModal === 'function') viewer.showModal(); else viewer.setAttribute('open', '');
+    if (hasVideo) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+  };
+
+  const close = () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    posterImg.removeAttribute('src');
+    document.body.classList.remove('modal-open');
+    if (viewer.open) viewer.close();
+    if (opener) opener.focus({ preventScroll: true });
+  };
+
+  // Links and whole cards both carry data-viewer
+  document.querySelectorAll('[data-viewer]').forEach((el) => {
+    if (el.tagName === 'A') {
+      el.addEventListener('click', (e) => { e.preventDefault(); open(el); });
+    } else {
+      el.addEventListener('click', (e) => { if (!e.target.closest('a')) open(el); });
+      el.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) { e.preventDefault(); open(el); }
+      });
+    }
+  });
+
+  posterImg.addEventListener('click', () => posterBox.classList.toggle('zoomed'));
+
+  // Close: the X, a click on the dark backdrop, or Escape
+  viewer.querySelector('.viewer-close').addEventListener('click', close);
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) close(); });
+  viewer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+})();

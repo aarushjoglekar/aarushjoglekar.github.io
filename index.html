@@ -36,7 +36,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=111">
+<link rel="stylesheet" href="styles.css?v=114">
 </head>
 <body>
 
@@ -289,28 +289,27 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
         </div>
       </article>
 
-      <article class="project-card" data-card-href="https://drive.google.com/file/d/1tIZBVOsYYksAM4a6rcwcV6qfdQL5X5Ct/view?usp=sharing" role="link" tabindex="0" aria-label="HandHarmony: open the demo">
+      <article class="project-card" data-viewer data-viewer-title="HandHarmony demo" data-viewer-video="assets/projects/handharmony_demo.mp4" role="link" tabindex="0" aria-label="HandHarmony: play the demo">
         <div class="project-media"><img src="assets/projects/handharmony.png" alt="HandHarmony: tracking finger placement in real time" loading="lazy"></div>
         <div class="project-body">
           <div class="project-year">2026</div>
           <div class="project-title">HandHarmony</div>
           <p>Real-time app that tracks finger placement via computer vision, classifies fingerings patterns, and plays corresponding notes over a whistled baseline in ChucK/ChAI.</p>
           <div class="project-links">
-            <a href="https://drive.google.com/file/d/1tIZBVOsYYksAM4a6rcwcV6qfdQL5X5Ct/view?usp=sharing" target="_blank" rel="noopener">Demo</a>
+            <a href="assets/projects/handharmony_demo.mp4" data-viewer data-viewer-title="HandHarmony demo" data-viewer-video="assets/projects/handharmony_demo.mp4">Demo</a>
             <a href="https://github.com/aarushjoglekar/HandHarmony" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </article>
 
-      <article class="project-card" data-card-href="https://drive.google.com/file/d/1qslapN2OdLguiAwxJ6Q7JbSkQ6wpEaIJ/view?usp=sharing" role="link" tabindex="0" aria-label="Stryker: open the poster">
+      <article class="project-card" data-viewer data-viewer-title="Stryker" data-viewer-video="assets/projects/stryker_demo.mp4" data-viewer-poster="assets/projects/stryker_poster.png" role="link" tabindex="0" aria-label="Stryker: open the demo and poster">
         <div class="project-media"><img src="assets/projects/stryker.png" alt="Stryker: action prediction on a soccer clip" loading="lazy"></div>
         <div class="project-body">
           <div class="project-year">2025</div>
           <div class="project-title">Stryker</div>
           <p>Fine-tuned DINOv2 vision transformer for multi-class action prediction in 60-second soccer clips. Trained with DDP, evaluated with F1. Collaborated in a team of 4.</p>
           <div class="project-links">
-            <a href="https://drive.google.com/file/d/1qslapN2OdLguiAwxJ6Q7JbSkQ6wpEaIJ/view?usp=sharing" target="_blank" rel="noopener">Poster</a>
-            <a href="https://drive.google.com/file/d/19vaeuHzPwmEf8Egsq62gxYEj-Q6_r80d/view?usp=sharing" target="_blank" rel="noopener">Demo</a>
+            <a href="assets/projects/stryker_demo.mp4" data-viewer data-viewer-title="Stryker" data-viewer-video="assets/projects/stryker_demo.mp4" data-viewer-poster="assets/projects/stryker_poster.png">Demo &amp; poster</a>
             <a href="https://github.com/aarushjoglekar/Stryker" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
@@ -473,6 +472,26 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 
 </main>
 
-<script src="script.js?v=29"></script>
+
+<!-- Pop-up viewer: a video, a poster, or both side by side. Opened by any element with data-viewer. -->
+<dialog id="viewer" class="viewer" aria-label="Viewer">
+  <div class="viewer-inner">
+    <div class="viewer-bar">
+      <span class="viewer-title" id="viewer-title"></span>
+      <button type="button" class="viewer-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="viewer-body">
+      <div class="viewer-pane viewer-pane-video" hidden>
+        <video class="viewer-video" controls playsinline preload="none"></video>
+      </div>
+      <div class="viewer-pane viewer-pane-poster" hidden>
+        <div class="viewer-poster"><img src="" alt="Project poster" draggable="false"></div>
+        <p class="viewer-hint">Click the poster to zoom</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="script.js?v=33"></script>
 </body>
 </html>
