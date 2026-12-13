@@ -414,7 +414,12 @@ document.querySelectorAll('[data-tabs]').forEach((root) => {
 // ---------- Project cards: clicking anywhere on a card opens its main link ----------
 
 document.querySelectorAll('[data-card-href]').forEach((card) => {
-  const openCard = () => window.open(card.getAttribute('data-card-href'), '_blank', 'noopener');
+  // Cards open in a new tab, except ones marked data-card-self (our own pages), which open in place.
+  const openCard = () => {
+    const href = card.getAttribute('data-card-href');
+    if (card.hasAttribute('data-card-self')) window.location.href = href;
+    else window.open(href, '_blank', 'noopener');
+  };
 
   card.addEventListener('click', (e) => {
     if (e.target.closest('a')) return; // let the Demo/GitHub links handle their own click

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=70">
+<link rel="stylesheet" href="../styles.css?v=111">
 </head>
 <body>
 
@@ -16,8 +16,220 @@
   <section class="wrap page-section">
     <a class="back-link text-link" href="../#work">← Back to projects</a>
     <h1 class="page-title">Motiva</h1>
+
+    <div class="article-layout">
+    <nav class="outline" aria-label="On this page">
+      <p class="outline-title">On this page</p>
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#methodology">Methodology</a>
+          <ul>
+            <li><a href="#approach-1">Approach 1</a></li>
+            <li><a href="#approach-2">Approach 2</a></li>
+          </ul>
+        </li>
+        <li><a href="#metrics">Evaluation metrics</a>
+          <ul>
+            <li><a href="#note-accuracy">Note accuracy</a></li>
+            <li><a href="#dynamics-accuracy">Dynamics accuracy</a></li>
+            <li><a href="#bias">Bias</a></li>
+            <li><a href="#windowed">Windowed values</a></li>
+          </ul>
+        </li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+    </nav>
+
+    <article class="article">
+
+      <section id="introduction" class="article-section">
+        <h2 class="article-h2">Introduction</h2>
+        <p class="article-text">RoboPianist, a research project from UC Berkeley, uses Deep Reinforcement Learning (RL) to teach robotic hands to play the piano to replicate human-like hand dexterity. The model is rewarded for pressing the right notes at the right times, but not for how fast the keys are struck (which determines how loud the notes sound and in piano playing is known as dynamics). Fine control of force and velocity is important for robotic manipulation and prosthetics, so my research question was: <strong>can a Deep RL model learn to play piano notes not only at the right time, but with the right velocity for dynamics?</strong></p>
+        <p class="article-text article-skip">Interested in result graphs and demo videos? Check out the <a href="#results">results</a> section.</p>
+      </section>
+
+      <section id="methodology" class="article-section">
+        <h2 class="article-h2">Methodology</h2>
+        <p class="article-text">Two approaches to teaching dynamics were compared with each other and against the baseline (which has no incentive for dynamics). The first approach keeps RoboPianist's position control and adds dynamics to the reward and the observation. The second approach keeps those same reward and observation changes and also changes the control algorithm, replacing target joint positions with commanded joint velocities. All three are compared using the <a href="#metrics">evaluation metrics</a> defined below.</p>
+        <p class="article-text">Both approaches build on the RoboPianist environment in MuJoCo, where a pair of simulated robotic hands plays an 88-key piano from MIDI song data. The agent is trained with DroQ, a deep reinforcement learning algorithm, implemented in JAX. The songs, number of training steps, and model hyperparameters were kept the same across all approaches.</p>
+
+        <h3 class="article-h3" id="approach-1">Approach 1 - Rewarding Dynamics</h3>
+        <p class="article-text">My first approach was to teach the model dynamics directly by rewarding it for striking each key at the right velocity. This involved three changes:</p>
+        <ul class="article-list">
+          <li><strong>Measure Dynamics:</strong> when a key crosses the “pressed” threshold, its velocity is read from MuJoCo and rescaled to a MIDI velocity from 1–127, matching the target song data. Rescaling requires a maximum key-strike velocity, so I ran simulations from many initial states with random actions and looked at the common range of key-strike speeds. Based on that, a reasonable maximum key-strike velocity was 8 rad/s. Any strike faster than that is capped at 127, the maximum MIDI velocity.</li>
+          <li><strong>Model Observations:</strong> in addition to the usual information about the environment, the agent now observes the target velocity of upcoming notes. For each timestep, this is a vector of 88 elements, one per piano key, holding the velocity that key should be struck with if it should be pressed right now, and 0 otherwise. This vector is repeated for every lookahead sample (a RoboPianist hyperparameter), so the agent sees the dynamics of the notes coming up, not just the current ones.</li>
+          <li><strong>Reward Function:</strong> add a term that rewards the agent for striking keys close to their target velocity. It is computed in four steps:
+            <ol>
+              <li>For each key pressed for the first time in this step, take the error between the achieved and target velocity, |achieved − target| / 127, which is between 0 and 1.</li>
+              <li>Pass the error through a tolerance function. Errors up to 0.05 (about ±6 MIDI) are fully rewarded. Beyond that, the reward falls off along a Gaussian curve, reaching 0.1 at an error of 0.55 (about ±70 MIDI).</li>
+              <li>Add up the rewards across all keys and divide by the number of keys that should be pressed.</li>
+              <li>Multiply by 1.5. The term needs a higher weight than other terms (weight 1) because it is a sparse reward, given only on the first strike of a key.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <figure class="article-figure">
+          <img src="../assets/motiva/reward_function.png" width="1286" height="836" loading="lazy" alt="">
+        </figure>
+
+        <h3 class="article-h3" id="approach-2">Approach 2 - Using a Custom-Built Velocity Controller</h3>
+        <p class="article-text">My second approach was to change how the agent moves the hands. In RoboPianist, the agent's actions are target joint positions, and MuJoCo's position actuators drive each joint toward its target. That gives the agent indirect control over how fast a finger is moving when it hits a key. So this approach switches to velocity control, where the agent directly commands how fast each joint should move. This involved three changes:</p>
+        <ul class="article-list">
+          <li><strong>Motor Actuators:</strong> replace every position actuator with a motor actuator, which applies a force (torque) directly instead of driving the joint to a target angle. The number of actuators stays the same, so the agent's action size and observation are unchanged. Only how the action is interpreted changes.</li>
+          <li><strong>Velocity Controller:</strong> the agent's outputs are now treated as commanded joint velocities. Every 5 ms simulation step (ten times per agent action), a custom controller turns each commanded velocity into a motor force using three gains:
+            <ol>
+              <li>kS is a feedforward term to counteract friction.</li>
+              <li>kV is a feedforward term that applies a force proportional to the target velocity, bringing a joint close to its commanded velocity.</li>
+              <li>kP is a feedback term that applies a force proportional to the velocity error, which helps maintain joint speed when a key pushes back on a finger.</li>
+            </ol>
+            <p class="article-eq-lead">The total force is then clipped to each motor's force limit:</p>
+            <div class="article-eq"><img src="../assets/motiva/velocity_controller_equation.png" width="1316" height="76" loading="lazy" alt="F equals clip of K s times sign of v target, plus K v times v target, plus K p times the quantity v target minus v actual, between minus F max and F max."></div>
+          </li>
+          <li><strong>Tuning Gains and Speeds:</strong> I built an interactive tuner to set any joint's target velocity, adjust its kP gain, and plot its commanded vs actual velocity, and used it to tune the max speed constant and gains for all 19 actuators. Tuning was important because a too low kP resulted in joints slowing down during key presses, and a too high kP resulted in divergent oscillation (instability where the error infinitely increases). To refine the gains after training:
+            <ol>
+              <li>I replayed the agent's key strikes and examined the finger joints. They lost a lot of speed on contact with the keys, so I added kP to the joints that lost the most speed, while staying under their observed instability limit.</li>
+              <li>I measured how often the agent commanded each joint at its max speed during strikes, to see whether the speed limits needed to be raised.</li>
+            </ol>
+          </li>
+        </ul>
+      </section>
+
+      <section id="metrics" class="article-section">
+        <h2 class="article-h2">Evaluation metrics</h2>
+        <p class="article-text">Dynamics are considered successful when the model's dynamics improve without sacrificing note accuracy. Note accuracy is measured with F1, and dynamics accuracy is measured with mean absolute error (MAE).</p>
+
+        <h3 class="article-h3" id="note-accuracy">Note accuracy: precision, recall, and F1</h3>
+        <p class="article-text">Note accuracy uses RoboPianist's standard metrics. At each timestep, the keys that are down are compared with the keys the score says should be down.</p>
+        <ul class="article-list">
+          <li><strong>Precision:</strong> of the keys that are actually pressed, the fraction that should be. It penalizes wrong keys.</li>
+          <li><strong>Recall:</strong> of the keys that should be pressed, the fraction that actually are. It penalizes missed notes and notes released too early.</li>
+          <li><strong>F1:</strong> the harmonic mean of precision and recall, computed for each frame. All three are averaged over every frame of the song.</li>
+        </ul>
+        <p class="article-text">Because the metric is per frame, the agent is incentivized to hold a note for its full length and not just hit it. Frames where nothing should be pressed and nothing is actually pressed count as perfect (1.0).</p>
+
+        <h3 class="article-h3" id="dynamics-accuracy">Dynamics accuracy: MAE</h3>
+        <p class="article-text">Each note in the score is matched to the first time its key is struck while that note should be pressed. The error is |achieved MIDI velocity − target MIDI velocity|. Mean absolute error (MAE) averages this error over all struck notes.</p>
+        <p class="article-text">Notes that were never struck are left out of the MAE and are evaluated by recall (and F1) instead. This is why dynamics improvemtns should not come with a drop in F1: an agent could avoid the hardest notes and MAE would appear better.</p>
+
+        <h3 class="article-h3" id="bias">Bias</h3>
+        <p class="article-text">Bias is the mean of (achieved − target) without the absolute value. MAE shows how far off the dynamics are, and bias shows whether the agent is consistently too quiet or too loud.</p>
+
+        <h3 class="article-h3" id="windowed">Windowed values</h3>
+        <p class="article-text">During training, the agent is evaluated every 10,000 steps on one full song, using deterministic actions. F1 and MAE are reported as windowed values: the average of the evaluations in the last 10% of training (4.5M–5M steps), which is 50 evaluations. The model changes slightly with every update, so a single checkpoint's score can fluctuate. Averaging over the end of training gives a more reliable measure of the whole run.</p>
+      </section>
+
+      <section id="results" class="article-section">
+        <h2 class="article-h2">Results</h2>
+        <p class="article-text">All three models were evaluated on Twinkle Twinkle Little Star across two seeds. Model hyperparameters remained constant over all runs.</p>
+
+        <div class="results-wrap">
+          <table class="results-table">
+            <thead>
+              <tr><th scope="col">Description</th><th scope="col">Eval graph</th><th scope="col">Video / audio</th></tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row" data-label="Description"><strong>Ground truth</strong><span class="results-desc">The piece played as written, with gentle dynamics.</span></th>
+              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/ground_truth.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for the ground truth score: 34 of 34 notes struck, MAE 0.0, bias 0.0"></td>
+              <td data-label="Video / audio"><audio class="results-audio" controls preload="metadata"><source src="../assets/motiva/ground_truth.mp3" type="audio/mpeg"></audio></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Description"><strong>RoboPianist baseline</strong><span class="results-desc">The original RoboPianist, with no incentive for dynamics. Note accuracy is high (F1 0.98), but dynamics are far off the score (windowed MAE 24.1).</span></th>
+              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/robopianist_baseline.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for the RoboPianist baseline: 34 of 34 notes struck, MAE 24.1, bias -6.0"></td>
+              <td data-label="Video / audio"><video class="results-media" controls preload="metadata" playsinline><source src="../assets/motiva/robopianist_baseline.mp4" type="video/mp4"></video></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Description"><strong>Rewarding dynamics (approach 1)</strong><span class="results-desc">Trained with the dynamics reward. Windowed MAE drops by 73%, from 24.1 to 6.4, while F1 stays essentially unchanged.</span></th>
+              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/approach1.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for approach 1: 34 of 34 notes struck, MAE 7.1, windowed MAE 6.4, bias 1.9"></td>
+              <td data-label="Video / audio"><video class="results-media" controls preload="metadata" playsinline><source src="../assets/motiva/approach1.mp4" type="video/mp4"></video></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Description"><strong>Velocity control (approach 2)</strong><span class="results-desc">Trained with the custom velocity controller. Windowed MAE falls to 8.5, a 65% improvement over the baseline but 33% worse than approach 1 (6.4). F1 remains high, but the hands appear to move less smoothly in the video.</span></th>
+              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/approach2.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for approach 2: 34 of 34 notes struck, MAE 7.6, windowed MAE 8.5, bias -4.1"></td>
+              <td data-label="Video / audio"><video class="results-media" controls preload="metadata" playsinline><source src="../assets/motiva/approach2.mp4" type="video/mp4"></video></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+    </div>
+
+    <p class="back-to-top-wrap"><a class="back-to-top" href="#top">↑ Back to top</a></p>
   </section>
 </main>
 
+<script>
+// In-page links glide to their section and never put #section in the address bar.
+// Same glide as the main page: duration scales with distance (450–1100 ms), ease-out, and
+// the visitor taking over (wheel, touch, keys, click) cancels it.
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+var scrollAnimation = null;
+function glideTo(el) {
+  if (scrollAnimation) scrollAnimation.stop();
+  var targetY = function () {
+    if (!el) return 0;
+    var maxY = document.documentElement.scrollHeight - window.innerHeight;
+    var margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    return Math.min(Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin), maxY);
+  };
+  if (reducedMotion.matches) { window.scrollTo({ top: targetY(), behavior: 'instant' }); return; }
+  var startY = window.scrollY, startTime = performance.now();
+  var duration = Math.min(1100, Math.max(450, Math.abs(targetY() - startY) * 0.35));
+  var settleMs = 600, frame = null;
+  var interrupts = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  function stop() {
+    cancelAnimationFrame(frame);
+    interrupts.forEach(function (evt) { window.removeEventListener(evt, stop); });
+    scrollAnimation = null;
+  }
+  function step(now) {
+    var elapsed = now - startTime;
+    var t = Math.min(1, Math.max(0, elapsed / duration));
+    var eased = 1 - Math.pow(1 - t, 3);
+    var goal = targetY();
+    window.scrollTo({ top: startY + (goal - startY) * eased, left: 0, behavior: 'instant' });
+    if (elapsed < duration + settleMs) frame = requestAnimationFrame(step); else stop();
+  }
+  interrupts.forEach(function (evt) { window.addEventListener(evt, stop, { passive: true }); });
+  scrollAnimation = { stop: stop };
+  frame = requestAnimationFrame(step);
+}
+document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    var id = decodeURIComponent(link.getAttribute('href').slice(1));
+    if (id === 'top') { glideTo(null); return; }
+    var el = document.getElementById(id);
+    if (el) glideTo(el);
+  });
+});
+
+// Outline: highlight the section (and subsection) currently being read.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.outline a'));
+  if (!links.length) return;
+  var items = links.map(function (a) {
+    return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
+  }).filter(function (i) { return i.el; });
+  var queued = false;
+  function update() {
+    queued = false;
+    var line = 140, current = items[0];
+    items.forEach(function (i) { if (i.el.getBoundingClientRect().top <= line) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = items[items.length - 1];
+    items.forEach(function (i) {
+      var on = i === current;
+      i.a.classList.toggle('active', on);
+      if (on) i.a.setAttribute('aria-current', 'location'); else i.a.removeAttribute('aria-current');
+    });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();
+</script>
 </body>
 </html>

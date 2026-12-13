@@ -36,7 +36,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=70">
+<link rel="stylesheet" href="styles.css?v=111">
 </head>
 <body>
 
@@ -266,37 +266,26 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
     <h2 class="h2-spaced">Selected projects</h2>
     <div class="project-grid">
 
-      <article class="project-card project-card-featured" data-card-href="https://drive.google.com/file/d/1EzZKjInUfn7SLFbLMmjwvvL-Gip2RN3H/view?usp=sharing" role="link" tabindex="0" aria-label="Motiva: open the demo">
+      <article class="project-card project-card-featured" data-card-href="motiva/" data-card-self role="link" tabindex="0" aria-label="Motiva: open the write-up">
         <div class="project-media"><img src="assets/projects/motiva.png" alt="Motiva: a simulated robotic hand playing piano" loading="lazy"></div>
         <div class="project-body">
           <span class="project-featured-tag">Featured · Research project</span>
           <div class="project-year">2026</div>
           <h3 class="project-title">Motiva</h3>
-          <p>A simulated robotic hand that learns to play piano with dynamics. Rebuilt RoboPianist in MuJoCo with DroQ reinforcement learning in PyTorch, and benchmarked a velocity-based with a position-based controller for dynamics.</p>
-          <div class="project-links">
-            <a href="https://drive.google.com/file/d/1EzZKjInUfn7SLFbLMmjwvvL-Gip2RN3H/view?usp=sharing" target="_blank" rel="noopener">Demo</a>
-            <a href="https://github.com/aarushjoglekar/Motiva" target="_blank" rel="noopener">GitHub</a>
-          </div>
-          <!-- Temporarily removed (restore later): headline result, "Inside the write-up" chips, and the write-up button (shown beside the GitHub link)
+          <p>A simulated robotic hand that learns to play piano with dynamics. Rebuilt RoboPianist in MuJoCo with DroQ reinforcement learning in PyTorch, then extended the original JAX codebase with a dynamics reward and a custom velocity controller.</p>
           <div class="project-result">
             <div class="project-result-label">Headline result</div>
-            <div class="project-result-text">[One sentence, one number: what the velocity vs. position comparison showed]</div>
+            <div class="project-result-text">Velocity error dropped by 73%, with note accuracy unchanged.</div>
           </div>
           <div class="project-chips-label">Inside the write-up</div>
           <ul class="project-chips">
-            <li>Project blog</li>
-            <li>Results graphs</li>
-            <li>Demo video</li>
-            <li>Code</li>
+            <li>Methodology</li>
+            <li>Results Graphs</li>
+            <li>Demo Videos</li>
           </ul>
           <div class="project-actions">
             <a class="btn btn-solid" href="motiva/">Read the full Motiva write-up →</a>
-            <div class="project-links">
-              <a href="https://drive.google.com/file/d/1EzZKjInUfn7SLFbLMmjwvvL-Gip2RN3H/view?usp=sharing" target="_blank" rel="noopener">Demo</a>
-              <a href="https://github.com/aarushjoglekar/Motiva" target="_blank" rel="noopener">GitHub</a>
-            </div>
           </div>
-          -->
         </div>
       </article>
 
@@ -484,6 +473,6 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 
 </main>
 
-<script src="script.js?v=28"></script>
+<script src="script.js?v=29"></script>
 </body>
 </html>

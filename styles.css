@@ -815,3 +815,73 @@ h3 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 600; }
 .back-link { display: inline-block; font-size: 15px; font-weight: 600; color: var(--accent); }
 .back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .page-title { margin-top: 32px; text-align: center; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.02; font-weight: 700; letter-spacing: -0.01em; }
+
+/* Motiva write-up article */
+.article-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 48px; }
+.article { min-width: 0; }
+.article-section > :not(.results-wrap) { max-width: 760px; }
+.article-h3 { scroll-margin-top: 24px; }
+.article-section + .article-section { margin-top: clamp(40px, 5vw, 64px); }
+.article-h2 { margin-top: 8px; font-size: clamp(28px, 3.4vw, 40px); }
+.article-h3 { margin-top: 32px; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.2; font-weight: 600; }
+.article-text { margin-top: 14px; font-size: 18px; line-height: 1.65; color: var(--text-2); }
+.article-text strong { color: var(--ink); font-weight: 600; }
+.article-text.todo { color: var(--text-3); font-style: italic; }
+.article-list { margin: 14px 0 0; padding-left: 1.3em; font-size: 18px; line-height: 1.65; color: var(--text-2); }
+.article-list li + li { margin-top: 10px; }
+.article-list strong { color: var(--ink); font-weight: 600; }
+.article-list ol { margin: 14px 0 4px; padding-left: 1.4em; }
+.article-list ol li + li { margin-top: 8px; }
+.article-figure { margin: 28px 0 0; }
+.article-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line-3, #d9d4c7); border-radius: 14px; }
+.article-eq-lead { margin-top: 14px; }
+.article-eq { margin: 12px 0 6px; text-align: center; }
+.article-eq img { display: inline-block; width: 100%; max-width: 600px; height: auto; mix-blend-mode: multiply; }
+.article-text a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.article-text a:hover { color: var(--ink); }
+.article-section { scroll-margin-top: 24px; }
+
+/* Motiva results table */
+.results-wrap { margin-top: 20px; border: 1px solid var(--line-3, #d9d4c7); border-radius: 14px; overflow: hidden; background: #fff; }
+.results-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.results-table thead th { padding: 12px 16px; text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); background: #EFEBDF; border-bottom: 1px solid var(--line-3, #d9d4c7); }
+.results-table tbody th, .results-table tbody td { padding: 16px; vertical-align: middle; text-align: left; font-weight: 400; }
+.results-table tbody tr + tr > * { border-top: 1px solid var(--line-3, #d9d4c7); }
+.results-table tbody th { width: 28%; }
+.results-table tbody th strong { display: block; font-family: var(--display); font-size: 17px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.results-desc { display: block; margin-top: 6px; font-style: italic; color: var(--text-3); }
+.results-slot { display: flex; align-items: center; justify-content: center; min-height: 120px; padding: 12px; border: 1.5px dashed #cfcabd; border-radius: 10px; font-style: italic; color: var(--text-3); text-align: center; }
+@media (max-width: 720px) {
+  .results-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .results-table, .results-table tbody, .results-table tr, .results-table th, .results-table td { display: block; width: auto; }
+  .results-table tbody tr + tr { border-top: 1px solid var(--line-3, #d9d4c7); }
+  .results-table tbody tr + tr > * { border-top: 0; }
+  .results-table tbody th { width: auto; }
+  .results-table tbody th, .results-table tbody td { padding: 10px 16px; }
+  .results-table tbody td { padding-bottom: 14px; }
+  .results-table tbody td::before { content: attr(data-label); display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+}
+.results-media { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line-3, #d9d4c7); background: #000; }
+img.results-media { background: #fff; }
+.results-audio { display: block; width: 100%; }
+.article-skip { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--text-3); }
+.article-skip a { font-weight: 500; }
+
+/* Motiva outline (left, sticky) */
+.outline { position: sticky; top: 28px; max-height: calc(100vh - 56px); overflow: auto; padding-right: 8px; font-size: 14.5px; line-height: 1.35; }
+.outline-title { margin-bottom: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline ul ul { margin: 2px 0 6px; padding-left: 14px; }
+.outline li + li { margin-top: 2px; }
+.outline a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid var(--line-3, #d9d4c7); color: var(--text-3); transition: color .15s ease, border-color .15s ease; }
+.outline ul ul a { font-size: 13.5px; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--accent); font-weight: 600; border-left-color: var(--accent); }
+.back-to-top-wrap { margin-top: clamp(40px, 6vw, 72px); padding-top: 24px; border-top: 1px solid var(--line-3, #d9d4c7); text-align: center; }
+.back-to-top { display: inline-block; font-size: 15px; font-weight: 600; color: var(--accent); }
+.back-to-top:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) {
+  .article-layout { display: block; }
+  .outline { display: none; }
+  .article-section > :not(.results-wrap) { margin-left: auto; margin-right: auto; }
+}
