@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=114">
+<link rel="stylesheet" href="../styles.css?v=148">
 </head>
 <body>
 
@@ -22,6 +22,13 @@
       <p class="outline-title">On this page</p>
       <ul>
         <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#background">Background</a>
+          <ul>
+            <li><a href="#simulation">Simulation</a></li>
+            <li><a href="#musical-representation">Musical representation</a></li>
+            <li><a href="#modeling-dynamics">Modeling dynamics</a></li>
+          </ul>
+        </li>
         <li><a href="#methodology">Methodology</a>
           <ul>
             <li><a href="#approach-1">Approach 1</a></li>
@@ -37,42 +44,52 @@
           </ul>
         </li>
         <li><a href="#results">Results</a></li>
+        <li><a href="#future-work">Future work</a></li>
+        <li><a href="#references">References</a></li>
       </ul>
+      <div class="outline-extra"><a href="https://github.com/aarushjoglekar/Motiva-Research" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>Code on GitHub ↗</span></a></div>
     </nav>
 
     <article class="article">
 
       <section id="introduction" class="article-section">
         <h2 class="article-h2">Introduction</h2>
-        <p class="article-text">RoboPianist, a research project from UC Berkeley, uses Deep Reinforcement Learning (RL) to teach robotic hands to play the piano to replicate human-like hand dexterity. The model is rewarded for pressing the right notes at the right times, but not for how fast the keys are struck (which determines how loud the notes sound and in piano playing is known as dynamics). Fine control of force and velocity is important for robotic manipulation and prosthetics, so my research question was: <strong>can a Deep RL model learn to play piano notes not only at the right time, but with the right velocity for dynamics?</strong></p>
+        <p class="article-text">RoboPianist <a class="cite" href="#ref-1">[1]</a>, a research project from UC Berkeley, uses Deep Reinforcement Learning (RL) to teach robotic hands to play the piano to replicate human-like hand dexterity. The model is rewarded for pressing the right notes at the right times, but not for how fast the keys are struck (which determines how loud the notes sound and in piano playing is known as dynamics). Fine control of force and velocity is important for robotic manipulation and prosthetics, so my research question was: <strong>can a Deep RL model learn to play piano notes not only at the right time, but with the right velocity for dynamics?</strong></p>
+        <p class="article-text">To answer this, I extended RoboPianist with a dynamics reward and dynamics-aware observations, then also added a custom velocity controller. The dynamics reward cut velocity error by 73% (MAE 24.1 to 6.4), while the velocity controller reduced it by 65% (MAE 24.1 to 8.5), a smaller gain. Neither hurt note accuracy.</strong></p>
         <p class="article-text article-skip">Interested in result graphs and demo videos? Check out the <a href="#results">results</a> section.</p>
+      </section>
+
+      <section id="background" class="article-section">
+        <h2 class="article-h2">Background</h2>
+        <h3 class="article-h3" id="simulation">Simulation</h3>
+        <p class="article-text">RoboPianist simulates two robotic hands playing an 88-key piano in MuJoCo <a class="cite" href="#ref-2">[2]</a>, a physics engine built for contact-rich robotics. The physics advances every 5 ms, and the agent chooses a new action every 50 ms. Each key is a linear spring joint that counts as pressed once it is within 0.5° of its maximum range.</p>
+        <h3 class="article-h3" id="musical-representation">Musical representation</h3>
+        <p class="article-text">Songs are stored as a list of MIDI note events. Each note has a pitch (a piano key), a start and end time, the finger that should press it, and a velocity from 1 to 127. Velocity is how hard the key is struck and affects how loud the note sounds. This variation in loudness is called dynamics.</p>
+        <h3 class="article-h3" id="modeling-dynamics">Modeling dynamics</h3>
+        <p class="article-text">The original environment only checks whether a key is pressed, and the MIDI velocities in the score are never used. This work measures dynamics from the key's joint velocity at the moment it is pressed and rescales it to a MIDI velocity.</p>
       </section>
 
       <section id="methodology" class="article-section">
         <h2 class="article-h2">Methodology</h2>
         <p class="article-text">Two approaches to teaching dynamics were compared with each other and against the baseline (which has no incentive for dynamics). The first approach keeps RoboPianist's position control and adds dynamics to the reward and the observation. The second approach keeps those same reward and observation changes and also changes the control algorithm, replacing target joint positions with commanded joint velocities. All three are compared using the <a href="#metrics">evaluation metrics</a> defined below.</p>
-        <p class="article-text">Both approaches build on the RoboPianist environment in MuJoCo, where a pair of simulated robotic hands plays an 88-key piano from MIDI song data. The agent is trained with DroQ, a deep reinforcement learning algorithm, implemented in JAX. The songs, number of training steps, and model hyperparameters were kept the same across all approaches.</p>
+        <p class="article-text">Both approaches keep RoboPianist's original training setup where the agent is trained with DroQ <a class="cite" href="#ref-3">[3]</a>, a Soft Actor-Critic (SAC) <a class="cite" href="#ref-4">[4]</a> variant for deep reinforcement learning, implemented in JAX. Hyperparameters, number of training steps, and songs remain constant.</p>
 
-        <h3 class="article-h3" id="approach-1">Approach 1 - Rewarding Dynamics</h3>
+        <h3 class="article-h3" id="approach-1">Approach 1 – Reward Dynamics</h3>
         <p class="article-text">My first approach was to teach the model dynamics directly by rewarding it for striking each key at the right velocity. This involved three changes:</p>
         <ul class="article-list">
           <li><strong>Measure Dynamics:</strong> when a key crosses the “pressed” threshold, its velocity is read from MuJoCo and rescaled to a MIDI velocity from 1–127, matching the target song data. Rescaling requires a maximum key-strike velocity, so I ran simulations from many initial states with random actions and looked at the common range of key-strike speeds. Based on that, a reasonable maximum key-strike velocity was 8 rad/s. Any strike faster than that is capped at 127, the maximum MIDI velocity.</li>
-          <li><strong>Model Observations:</strong> in addition to the usual information about the environment, the agent now observes the target velocity of upcoming notes. For each timestep, this is a vector of 88 elements, one per piano key, holding the velocity that key should be struck with if it should be pressed right now, and 0 otherwise. This vector is repeated for every lookahead sample (a RoboPianist hyperparameter), so the agent sees the dynamics of the notes coming up, not just the current ones.</li>
+          <li><strong>Model Observations:</strong> in addition to the usual information about the environment (joint positions, upcoming notes, etc...), the agent now observes the target velocity of upcoming notes. For each timestep, this is a vector of 88 elements, one per piano key, holding the velocity that key should be struck with if it should be pressed right now, and 0 otherwise. This vector is repeated for every lookahead sample (a RoboPianist hyperparameter), so the agent sees the dynamics of the notes coming up, not just the current ones.</li>
           <li><strong>Reward Function:</strong> add a term that rewards the agent for striking keys close to their target velocity. It is computed in four steps:
             <ol>
               <li>For each key pressed for the first time in this step, take the error between the achieved and target velocity, |achieved − target| / 127, which is between 0 and 1.</li>
               <li>Pass the error through a tolerance function. Errors up to 0.05 (about ±6 MIDI) are fully rewarded. Beyond that, the reward falls off along a Gaussian curve, reaching 0.1 at an error of 0.55 (about ±70 MIDI).</li>
               <li>Add up the rewards across all keys and divide by the number of keys that should be pressed.</li>
-              <li>Multiply by 1.5. The term needs a higher weight than other terms (weight 1) because it is a sparse reward, given only on the first strike of a key.</li>
+              <li>Weight the reward before summing with the other terms. I ran a coefficient sweep and found that a too low weight doesn't learn dynamics, but a too high weight hurts note accuracy. 1.5 was a good balance (compared to other terms weight 1).</li>
             </ol>
           </li>
         </ul>
 
-        <figure class="article-figure">
-          <img src="../assets/motiva/reward_function.png" width="1286" height="836" loading="lazy" alt="">
-        </figure>
-
-        <h3 class="article-h3" id="approach-2">Approach 2 - Using a Custom-Built Velocity Controller</h3>
+        <h3 class="article-h3" id="approach-2">Approach 2 – Velocity Controller + Dynamics Reward</h3>
         <p class="article-text">My second approach was to change how the agent moves the hands. In RoboPianist, the agent's actions are target joint positions, and MuJoCo's position actuators drive each joint toward its target. That gives the agent indirect control over how fast a finger is moving when it hits a key. So this approach switches to velocity control, where the agent directly commands how fast each joint should move. This involved three changes:</p>
         <ul class="article-list">
           <li><strong>Motor Actuators:</strong> replace every position actuator with a motor actuator, which applies a force (torque) directly instead of driving the joint to a target angle. The number of actuators stays the same, so the agent's action size and observation are unchanged. Only how the action is interpreted changes.</li>
@@ -83,9 +100,18 @@
               <li>kP is a feedback term that applies a force proportional to the velocity error, which helps maintain joint speed when a key pushes back on a finger.</li>
             </ol>
             <p class="article-eq-lead">The total force is then clipped to each motor's force limit:</p>
-            <div class="article-eq"><img src="../assets/motiva/velocity_controller_equation.png" width="1316" height="76" loading="lazy" alt="F equals clip of K s times sign of v target, plus K v times v target, plus K p times the quantity v target minus v actual, between minus F max and F max."></div>
+            <div class="eq-compare">
+              <div class="eq-row">
+                <span class="eq-label">Original: position control</span>
+                <img src="../assets/motiva/position_controller.png" width="1030" height="92" loading="lazy" style="max-width: 470px" alt="F equals clip of K p times the quantity x target minus x actual, minus K d times v actual, between minus F max and F max.">
+              </div>
+              <div class="eq-row">
+                <span class="eq-label">New: velocity control</span>
+                <img src="../assets/motiva/velocity_controller_equation.png" width="1316" height="76" loading="lazy" style="max-width: 600px" alt="F equals clip of K s times sign of v target, plus K v times v target, plus K p times the quantity v target minus v actual, between minus F max and F max.">
+              </div>
+            </div>
           </li>
-          <li><strong>Tuning Gains and Speeds:</strong> I built an interactive tuner to set any joint's target velocity, adjust its kP gain, and plot its commanded vs actual velocity, and used it to tune the max speed constant and gains for all 19 actuators. Tuning was important because a too low kP resulted in joints slowing down during key presses, and a too high kP resulted in divergent oscillation (instability where the error infinitely increases). To refine the gains after training:
+          <li><strong>Tuning Gains and Speeds:</strong> I built an interactive tuner to set any joint's target velocity, adjust its kP gain, and plot its commanded vs actual velocity, and used it to tune the max speed constant and gains for all 19 actuators. Tuning was important because a too low kP resulted in joints slowing down during key presses, and a too high kP resulted in divergent oscillation (instability where the error infinitely increases). I obtained good initial constants from the tuner to use in training. To refine the gains after training:
             <ol>
               <li>I replayed the agent's key strikes and examined the finger joints. They lost a lot of speed on contact with the keys, so I added kP to the joints that lost the most speed, while staying under their observed instability limit.</li>
               <li>I measured how often the agent commanded each joint at its max speed during strikes, to see whether the speed limits needed to be raised.</li>
@@ -109,7 +135,7 @@
 
         <h3 class="article-h3" id="dynamics-accuracy">Dynamics accuracy: MAE</h3>
         <p class="article-text">Each note in the score is matched to the first time its key is struck while that note should be pressed. The error is |achieved MIDI velocity − target MIDI velocity|. Mean absolute error (MAE) averages this error over all struck notes.</p>
-        <p class="article-text">Notes that were never struck are left out of the MAE and are evaluated by recall (and F1) instead. This is why dynamics improvemtns should not come with a drop in F1: an agent could avoid the hardest notes and MAE would appear better.</p>
+        <p class="article-text">Notes that were never struck have no achieved velocity so they are left out of the MAE and are evaluated by recall (and F1) instead. This is why dynamics improvements should not come with a drop in F1: an agent could avoid the hardest notes (in terms of dynamics) and MAE would appear better.</p>
 
         <h3 class="article-h3" id="bias">Bias</h3>
         <p class="article-text">Bias is the mean of (achieved − target) without the absolute value. MAE shows how far off the dynamics are, and bias shows whether the agent is consistently too quiet or too loud.</p>
@@ -120,7 +146,7 @@
 
       <section id="results" class="article-section">
         <h2 class="article-h2">Results</h2>
-        <p class="article-text">All three models were evaluated on Twinkle Twinkle Little Star across two seeds. Model hyperparameters remained constant over all runs.</p>
+        <p class="article-text">All three models were evaluated on the TwinkleTwinkleRousseau song across two seeds. Model hyperparameters remained constant over all runs.</p>
 
         <div class="results-wrap">
           <table class="results-table">
@@ -129,28 +155,75 @@
             </thead>
             <tbody>
             <tr>
-              <th scope="row" data-label="Description"><strong>Ground truth</strong><span class="results-desc">The piece played as written, with gentle dynamics.</span></th>
-              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/ground_truth.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for the ground truth score: 34 of 34 notes struck, MAE 0.0, bias 0.0"></td>
+              <th scope="row" data-label="Description"><strong>Ground truth</strong><span class="results-desc">The piece played as written, with gentle dynamics. No agent or training involved. All notes land within the ±6 MIDI band.</span></th>
+              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/ground_truth.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for the ground truth score: 34 of 34 notes struck, MAE 0.0, bias 0.0">
+                <ul class="metric-chips">
+                  <li>F1 <b>1.00</b></li>
+                  <li>MAE <b>0.0</b></li>
+                  <li>Bias <b>0.0</b></li>
+                </ul>
+              </td>
               <td data-label="Video / audio"><audio class="results-audio" controls preload="metadata"><source src="../assets/motiva/ground_truth.mp3" type="audio/mpeg"></audio></td>
             </tr>
             <tr>
-              <th scope="row" data-label="Description"><strong>RoboPianist baseline</strong><span class="results-desc">The original RoboPianist, with no incentive for dynamics. Note accuracy is high (F1 0.98), but dynamics are far off the score (windowed MAE 24.1).</span></th>
-              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/robopianist_baseline.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for the RoboPianist baseline: 34 of 34 notes struck, MAE 24.1, bias -6.0"></td>
-              <td data-label="Video / audio"><video class="results-media" controls preload="metadata" playsinline><source src="../assets/motiva/robopianist_baseline.mp4" type="video/mp4"></video></td>
+              <th scope="row" data-label="Description"><strong>RoboPianist baseline</strong><span class="results-desc">The original RoboPianist, with no dynamics incentive. Note accuracy is high (F1 0.98), dynamics are off (windowed MAE 24.1).</span><span class="results-desc results-note"><strong>Why are there two videos?</strong> The first video shows RoboPianist's original setup, where every note sounds at full volume regardless of how it was struck. The second video shows the same run, with each note's sound based on its actual strike velocity. This strike velocity is purely incidental since the model was not trained on dynamics.</span></th>
+              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/robopianist_baseline.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for the RoboPianist baseline: 34 of 34 notes struck, MAE 24.1, bias -6.0">
+                <ul class="metric-chips">
+                  <li>F1 <b>0.98</b></li>
+                  <li>MAE <b>24.1</b></li>
+                  <li>Bias <b>−6.0</b></li>
+                </ul>
+              </td>
+              <td data-label="Video / audio">
+                <div class="results-stack">
+                  <figure class="results-clip"><video class="results-media" controls preload="metadata" playsinline><source src="../assets/motiva/robopianist_baseline1.mp4" type="video/mp4"></video><figcaption>All pressed notes make full sound (midi_vel=127)</figcaption></figure>
+                  <figure class="results-clip"><video class="results-media" controls preload="metadata" playsinline><source src="../assets/motiva/robopianist_baseline2.mp4" type="video/mp4"></video><figcaption>Same run, with sound based on the actual strike velocity (incidental; model not trained on dynamics)</figcaption></figure>
+                </div>
+              </td>
             </tr>
             <tr>
-              <th scope="row" data-label="Description"><strong>Rewarding dynamics (approach 1)</strong><span class="results-desc">Trained with the dynamics reward. Windowed MAE drops by 73%, from 24.1 to 6.4, while F1 stays essentially unchanged.</span></th>
-              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/approach1.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for approach 1: 34 of 34 notes struck, MAE 7.1, windowed MAE 6.4, bias 1.9"></td>
+              <th scope="row" data-label="Description"><strong>Rewarding dynamics</strong><span class="results-sub">Approach 1</span><span class="results-desc">Trained with dynamics reward. More strikes in the MIDI band, windowed MAE drops by 73% from 24.1 to 6.4, F1 is unchanged.</span></th>
+              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/approach1.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for approach 1: 34 of 34 notes struck, MAE 7.1, windowed MAE 6.4, bias 1.9">
+                <ul class="metric-chips">
+                  <li>F1 <b>0.99</b></li>
+                  <li>MAE <b>6.4</b></li>
+                  <li>Bias <b>1.9</b></li>
+                </ul>
+              </td>
               <td data-label="Video / audio"><video class="results-media" controls preload="metadata" playsinline><source src="../assets/motiva/approach1.mp4" type="video/mp4"></video></td>
             </tr>
             <tr>
-              <th scope="row" data-label="Description"><strong>Velocity control (approach 2)</strong><span class="results-desc">Trained with the custom velocity controller. Windowed MAE falls to 8.5, a 65% improvement over the baseline but 33% worse than approach 1 (6.4). F1 remains high, but the hands appear to move less smoothly in the video.</span></th>
-              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/approach2.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for approach 2: 34 of 34 notes struck, MAE 7.6, windowed MAE 8.5, bias -4.1"></td>
+              <th scope="row" data-label="Description"><strong>Velocity control</strong><span class="results-sub">Approach 2</span><span class="results-desc">Trained with custom velocity controller. Windowed MAE drops by 65% from 24.1 to 8.5, a smaller gain than approach 1. F1 stays high, but the hands move less smoothly in the video.</span></th>
+              <td data-label="Eval graph"><img class="results-media" src="../assets/motiva/approach2.png" width="960" height="960" loading="lazy" alt="Scatter plot of achieved vs. target strike velocity for approach 2: 34 of 34 notes struck, MAE 7.6, windowed MAE 8.5, bias -4.1">
+                <ul class="metric-chips">
+                  <li>F1 <b>0.98</b></li>
+                  <li>MAE <b>8.5</b></li>
+                  <li>Bias <b>−4.1</b></li>
+                </ul>
+              </td>
               <td data-label="Video / audio"><video class="results-media" controls preload="metadata" playsinline><source src="../assets/motiva/approach2.mp4" type="video/mp4"></video></td>
             </tr>
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="future-work" class="article-section">
+        <h2 class="article-h2">Future work</h2>
+        <ul class="article-list">
+          <li><strong>Song Variety:</strong> Train and evaluate on more songs, especially those with greater dynamic contrast 1) throughout the song and 2) between hands/fingers at the same time.</li>
+          <li><strong>Hybrid Control:</strong> Velocity control may potentially be helpful for the final control where a finger presses a key, but for bringing the finger and other joints close to the key, position control is better suited. Try a hybrid control system allowing the model to control for each joint when to control position or velocity.</li>
+        </ul>
+      </section>
+
+      <section id="references" class="article-section">
+        <h2 class="article-h2">References</h2>
+        <ol class="ref-list">
+          <li id="ref-1"><span class="ref-num">[1]</span> Kevin Zakka, Philipp Wu, Laura Smith, Nimrod Gileadi, Taylor Howell, Xue Bin Peng, Sumeet Singh, Yuval Tassa, Pete Florence, Andy Zeng, and Pieter Abbeel. RoboPianist: Dexterous piano playing with deep reinforcement learning, 2023.</li>
+          <li id="ref-2"><span class="ref-num">[2]</span> Emanuel Todorov, Tom Erez, and Yuval Tassa. MuJoCo: A physics engine for model-based control. In <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, pages 5026–5033, 2012.</li>
+          <li id="ref-3"><span class="ref-num">[3]</span> Takuya Hiraoka, Takahisa Imagawa, Taisei Hashimoto, Takashi Onishi, and Yoshimasa Tsuruoka. Dropout Q-functions for doubly efficient reinforcement learning, 2021.</li>
+          <li id="ref-4"><span class="ref-num">[4]</span> Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel, and Sergey Levine. Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor, 2018.</li>
+        </ol>
       </section>
 
     </article>
@@ -166,6 +239,7 @@
 // the visitor taking over (wheel, touch, keys, click) cancels it.
 var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 var scrollAnimation = null;
+var outlineTarget = null; // section the visitor just clicked; the outline shows it until they scroll themselves
 function glideTo(el) {
   if (scrollAnimation) scrollAnimation.stop();
   var targetY = function () {
@@ -200,9 +274,9 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   link.addEventListener('click', function (e) {
     e.preventDefault();
     var id = decodeURIComponent(link.getAttribute('href').slice(1));
-    if (id === 'top') { glideTo(null); return; }
+    if (id === 'top') { outlineTarget = null; glideTo(null); return; }
     var el = document.getElementById(id);
-    if (el) glideTo(el);
+    if (el) { outlineTarget = el; glideTo(el); }
   });
 });
 
@@ -218,7 +292,10 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     queued = false;
     var line = 140, current = items[0];
     items.forEach(function (i) { if (i.el.getBoundingClientRect().top <= line) current = i; });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = items[items.length - 1];
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    var clicked = outlineTarget && items.filter(function (i) { return i.el === outlineTarget; })[0];
+    if (clicked) current = clicked;            // a click decides the highlight, even if the page can't scroll further
+    else if (atBottom) current = items[items.length - 1];
     items.forEach(function (i) {
       var on = i === current;
       i.a.classList.toggle('active', on);
@@ -227,6 +304,10 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', queue, { passive: true });
+  // The visitor scrolling by themselves hands the highlight back to the scroll position.
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (evt) {
+    window.addEventListener(evt, function () { if (outlineTarget) { outlineTarget = null; queue(); } }, { passive: true });
+  });
   window.addEventListener('resize', queue);
   update();
 })();

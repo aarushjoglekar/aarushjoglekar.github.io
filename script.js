@@ -337,22 +337,16 @@ function unlockAudioPlayback() {
   document.addEventListener(evt, unlockAudioPlayback, { once: true, passive: true });
 });
 
-// Resets every page load/reload on purpose — only stays dismissed for the
-// remainder of the current page view once the visitor discovers hovering.
-let playHintSeen = false;
-
-function dismissPlayHint() {
-  if (playHintSeen) return;
-  playHintSeen = true;
-  document.querySelectorAll('.music-play-hint').forEach((hint) => hint.classList.add('dismissed'));
-}
-
+// The "Hover to play" overlay belongs to each clip: it hides only while that clip is
+// playing, and comes back when the pointer leaves. So it is always visible on any clip
+// that isn't being hovered, including the other clip while one is playing.
 document.querySelectorAll('.music-card').forEach((card) => {
   const video = card.querySelector('.music-video');
   if (!video) return;
+  const hint = card.querySelector('.music-play-hint');
 
   const playPreview = () => {
-    dismissPlayHint();
+    if (hint) hint.classList.add('dismissed');
     video.currentTime = 0;
     video.muted = false;
     const playAttempt = video.play();
@@ -375,6 +369,7 @@ document.querySelectorAll('.music-card').forEach((card) => {
   const stopPreview = () => {
     video.pause();
     video.currentTime = 0;
+    if (hint) hint.classList.remove('dismissed');
   };
 
   const supportsHover = window.matchMedia('(hover: hover)').matches;
