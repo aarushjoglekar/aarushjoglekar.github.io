@@ -36,7 +36,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=171">
+<link rel="stylesheet" href="styles.css?v=177">
 </head>
 <body>
 
@@ -357,8 +357,21 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
       <p class="mission-text">As Vice President of the Cupertino Teen Advisory Council, I founded and co-taught Mission Robotics: a full-day workshop introducing 48 middle schoolers to high school robotics.</p>
       <p class="mission-text">Students CAD designs in Onshape, assemble gear contraptions, create autonomous routines in a robot simulator, and watch a live robot demo!</p>
       <p class="mission-text">In the first year, we ran the program for 20 students at the Cupertino Library. This year, we did a curriculum re-design and scaled up to 48 students.</p>
+      <div class="mission-extras">
+        <div class="mission-extra"><img src="assets/missionrobotics/assembly.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A student-built gear and bearing assembly on a blue plate"></div>
+        <div class="mission-extra"><img src="assets/missionrobotics/demo.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="The demo robot, with red foam balls loaded and a blue funnel beside it"></div>
+      </div>
     </div>
     <div class="mission-side">
+      <figure class="mission-recap">
+        <div class="recap-frame">
+          <video preload="none" playsinline poster="assets/missionrobotics/reflection_poster.jpg"><source src="assets/missionrobotics/reflection_web.mp4" type="video/mp4"></video>
+          <button class="recap-play" type="button" aria-label="Play the Mission Robotics recap video (1 minute 41 seconds)">
+            <span class="recap-play-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg></span>
+          </button>
+          <span class="recap-caption">Program recap</span>
+        </div>
+      </figure>
       <div class="mission-main">
         <div class="mission-photo"><img src="assets/missionrobotics/lesson.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Teaching a Mission Robotics lesson on autonomous paths to a room of middle schoolers"></div>
         <div class="mission-video"><video muted loop preload="metadata" playsinline poster="assets/missionrobotics/competition_poster.jpg?v=2"><source src="assets/missionrobotics/competition_web.mp4" type="video/mp4"></video>
@@ -367,7 +380,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
           </button>
         </div>
       </div>
-      <div class="mission-extras">
+      <div class="mission-extras mission-extras-stacked">
         <div class="mission-extra"><img src="assets/missionrobotics/assembly.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A student-built gear and bearing assembly on a blue plate"></div>
         <div class="mission-extra"><img src="assets/missionrobotics/demo.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="The demo robot, with red foam balls loaded and a blue funnel beside it"></div>
       </div>
@@ -490,6 +503,6 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   </div>
 </dialog>
 
-<script src="script.js?v=51"></script>
+<script src="script.js?v=52"></script>
 </body>
 </html>

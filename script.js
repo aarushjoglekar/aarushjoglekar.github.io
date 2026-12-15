@@ -655,6 +655,8 @@ document.querySelectorAll('[data-card-href]').forEach((card) => {
   const safePlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let preview = true;
+  let inView = false;
+  let hold = false;
 
   // Preview: plays muted and looping while it is on screen (not at all with reduced motion)
   let observer = null;
@@ -663,9 +665,15 @@ document.querySelectorAll('[data-card-href]').forEach((card) => {
   } else {
     observer = new IntersectionObserver((entries) => {
       if (!preview) return;
-      entries.forEach((e) => { if (e.isIntersecting) safePlay(); else video.pause(); });
+      entries.forEach((e) => { inView = e.isIntersecting; if (inView && !hold) safePlay(); else video.pause(); });
     }, { threshold: 0.4 });
     observer.observe(box);
+    // While the recap plays, this little loop holds still so it doesn't distract
+    document.addEventListener('mission-recap', (e) => {
+      hold = e.detail;
+      if (!preview) return;
+      if (hold) video.pause(); else if (inView) safePlay();
+    });
   }
 
   // Click: restart from the start, unmuted, with controls
@@ -696,4 +704,20 @@ document.querySelectorAll('[data-card-href]').forEach((card) => {
       });
     }, { threshold: 0.6 }).observe(video);
   });
+})();
+
+// ---------- Mission Robotics recap: click to play with sound; the small looping clip holds still meanwhile ----------
+(() => {
+  const frame = document.querySelector('.recap-frame');
+  if (!frame) return;
+  const video = frame.querySelector('video');
+  const btn = frame.querySelector('.recap-play');
+  btn.addEventListener('click', () => {
+    video.controls = true;
+    btn.classList.add('dismissed');
+    const p = video.play(); if (p && p.catch) p.catch(() => {});
+  });
+  video.addEventListener('play', () => document.dispatchEvent(new CustomEvent('mission-recap', { detail: true })));
+  video.addEventListener('pause', () => document.dispatchEvent(new CustomEvent('mission-recap', { detail: false })));
+  video.addEventListener('ended', () => { btn.classList.remove('dismissed'); video.controls = false; });
 })();

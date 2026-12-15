@@ -489,6 +489,55 @@ h3 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 600; }
 /* Right column: the photo and the vertical video side by side (the video sets the row height and the
    photo fills the rest), then two smaller supporting photos underneath. */
 .mission-side { flex-direction: column; flex-wrap: nowrap; }
+/* The recap video: the headline piece of the section, above the photo and the short clip */
+/* The recap is the piece to look at: it gets an orange outline */
+.mission-recap { position: relative; margin: 0; }
+.recap-frame { outline: 2px solid var(--accent-bright); outline-offset: 5px; }
+.recap-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #000; border: 1px solid var(--line-2); }
+.recap-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.recap-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+.recap-play.dismissed { opacity: 0; pointer-events: none; }
+.recap-play-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(20, 24, 33, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.recap-play-icon svg { width: 28px; height: 28px; margin-left: 4px; }
+.recap-play:hover .recap-play-icon { transform: scale(1.08); background: rgba(20, 24, 33, 0.72); }
+.recap-play:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -4px; }
+/* "Program recap" in white at the bottom-left of the video, like the Carnegie Hall photo; it steps aside once the video plays */
+.recap-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  padding: 36px 20px 14px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: #fff;
+  background: linear-gradient(to top, rgba(10,12,18,0.72), rgba(10,12,18,0));
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.recap-play.dismissed ~ .recap-caption { opacity: 0; }
 .mission-main { display: flex; gap: 16px; align-items: stretch; }
 .mission-photo, .mission-video, .mission-extra { overflow: hidden; border-radius: 16px; background: var(--sand); border: 1px solid var(--line-2); }
 .mission-photo { position: relative; flex: 1 1 0; min-width: 0; }
@@ -532,6 +581,14 @@ h3 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 600; }
 .mission-play-pill svg { width: 14px; height: 14px; }
 .mission-play:hover .mission-play-pill { transform: scale(1.06); background: rgba(20, 24, 33, 0.72); }
 .mission-play:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -4px; }
+.mission-copy .mission-extras { margin-top: 32px; max-width: 540px; }
+/* Two-column layout: the two small photos sit under the text. When the columns stack, they move to the end instead,
+   so the recap comes right after the text. */
+.mission-side .mission-extras-stacked { display: none; }
+@media (max-width: 1075px) {
+  .mission-copy .mission-extras { display: none; }
+  .mission-side .mission-extras-stacked { display: grid; }
+}
 .mission-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .mission-extra { aspect-ratio: 4 / 3; }
 .mission-extra img { display: block; width: 100%; height: 100%; object-fit: cover; }
