@@ -36,7 +36,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=148">
+<link rel="stylesheet" href="styles.css?v=171">
 </head>
 <body>
 
@@ -267,7 +267,7 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
     <div class="project-grid">
 
       <article class="project-card project-card-featured" data-card-href="motiva/" data-card-self role="link" tabindex="0" aria-label="Motiva: open the write-up">
-        <div class="project-media"><img src="assets/projects/motiva.png" alt="Motiva: a simulated robotic hand playing piano" loading="lazy"></div>
+        <div class="project-media"><img src="assets/projects/motiva.png" alt="Motiva: a simulated robotic hand playing piano" loading="lazy"><video class="project-preview" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/motiva/approach1.mp4" type="video/mp4"></video></div>
         <div class="project-body">
           <span class="project-featured-tag">Featured · Research project</span>
           <div class="project-year">2026</div>
@@ -361,7 +361,11 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
     <div class="mission-side">
       <div class="mission-main">
         <div class="mission-photo"><img src="assets/missionrobotics/lesson.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Teaching a Mission Robotics lesson on autonomous paths to a room of middle schoolers"></div>
-        <div class="mission-video"><video controls preload="metadata" playsinline poster="assets/missionrobotics/competition_poster.jpg?v=2"><source src="assets/missionrobotics/competition_web.mp4" type="video/mp4"></video></div>
+        <div class="mission-video"><video muted loop preload="metadata" playsinline poster="assets/missionrobotics/competition_poster.jpg?v=2"><source src="assets/missionrobotics/competition_web.mp4" type="video/mp4"></video>
+          <button class="mission-play" type="button" aria-label="Play the Mission Robotics competition video from the start, with sound">
+            <span class="mission-play-pill"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg><span class="mission-play-label">Watch with sound</span></span>
+          </button>
+        </div>
       </div>
       <div class="mission-extras">
         <div class="mission-extra"><img src="assets/missionrobotics/assembly.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A student-built gear and bearing assembly on a blue plate"></div>
@@ -486,6 +490,6 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   </div>
 </dialog>
 
-<script src="script.js?v=34"></script>
+<script src="script.js?v=51"></script>
 </body>
 </html>

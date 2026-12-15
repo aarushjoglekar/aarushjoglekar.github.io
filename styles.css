@@ -252,6 +252,62 @@ h1 {
 .tile-featured { border-radius: 16px; }
 .tile-video { overflow: hidden; background: #000; }
 .tile-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Orange play button over a paused demo video; clicks pass straight through to the video */
+.play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  color: var(--ink);
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.play-badge svg { width: 26px; height: 26px; margin-left: 3px; }
+.play-badge.hidden { opacity: 0; transform: scale(0.85); }
+.tile-video:hover .play-badge:not(.hidden) { transform: scale(1.08); }
+/* Muted preview: the whole tile is a button until it is clicked */
+.tile-video.is-preview { cursor: pointer; }
+.tile-video.is-preview video { pointer-events: none; }
+.sound-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--accent-bright);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.25s ease;
+}
+.sound-hint.hidden { opacity: 0; }
+.sound-hint svg { width: 14px; height: 14px; }
+.tile-video.is-preview:hover .sound-hint { transform: translateX(-50%) scale(1.05); }
+.tile-video.is-preview:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+/* The small side videos get smaller buttons than the big featured one */
+.tile-video:not(.tile-featured) .sound-hint { bottom: 10px; gap: 6px; padding: 5px 11px 5px 8px; font-size: 10px; }
+.tile-video:not(.tile-featured) .sound-hint svg { width: 11px; height: 11px; }
+.tile-video:not(.tile-featured) .play-badge { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+.tile-video:not(.tile-featured) .play-badge svg { width: 20px; height: 20px; margin-left: 2px; }
 .tile-label {
   position: absolute;
   left: 20px;
@@ -439,6 +495,43 @@ h3 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 600; }
 .mission-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 45% center; }
 .mission-video { flex: 0 0 clamp(190px, 34%, 260px); aspect-ratio: 9 / 16; background: #000; }
 .mission-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mission-video { position: relative; }
+/* "Watch with sound" button: a dark-glass pill over the muted looping preview; gone once the video is playing with sound */
+.mission-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 16px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+.mission-play.dismissed { opacity: 0; pointer-events: none; }
+.mission-play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 999px;
+  background: rgba(20, 24, 33, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.mission-play-pill svg { width: 14px; height: 14px; }
+.mission-play:hover .mission-play-pill { transform: scale(1.06); background: rgba(20, 24, 33, 0.72); }
+.mission-play:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -4px; }
 .mission-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .mission-extra { aspect-ratio: 4 / 3; }
 .mission-extra img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -508,6 +601,19 @@ h3 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 600; }
   object-fit: cover;
   display: block;
 }
+/* Muted looping preview on a project card; the still image underneath shows until it plays */
+.project-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.project-preview.playing { opacity: 1; }
 .project-body { padding: 24px; }
 .project-year { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
 .project-title { margin-top: 4px; font-family: var(--display); font-size: 26px; font-weight: 600; }

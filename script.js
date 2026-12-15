@@ -524,3 +524,176 @@ document.querySelectorAll('[data-card-href]').forEach((card) => {
   viewer.addEventListener('click', (e) => { if (e.target === viewer) close(); });
   viewer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
 })();
+
+// ---------- Robotics demo videos: muted previews; a click restarts the video from the start with sound ----------
+// Only the big featured video plays by itself; the small ones preview (muted) while the pointer is over them.
+
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  const tiles = [...document.querySelectorAll('.tile-video')];
+  const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+
+  const items = [];     // one entry per tile
+  let engaged = false;  // becomes true once the visitor clicks any video
+  let fullPlaying = 0;  // how many videos are playing with sound right now
+
+  const safePlay = (video) => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+
+  // Which previews should be moving right now?
+  const wants = (it) => {
+    if (fullPlaying > 0) return it.hovered;                  // a video with sound is playing: the others hold still, but still preview on hover
+    if (engaged) return it.hovered;                          // the visitor has clicked a video: nothing restarts by itself any more (hover still previews)
+    return it.featured ? it.visible : it.hovered;            // otherwise the featured video plays while on screen; the others only on hover
+  };
+
+  let queued = false;
+  const refresh = () => {
+    queued = false;
+    items.forEach((it) => {
+      if (!it.preview) return;
+      const should = wants(it);
+      if (should && it.video.paused) safePlay(it.video);
+      else if (!should && !it.video.paused) it.video.pause();
+      it.sync();
+    });
+  };
+  const queueRefresh = () => { if (!queued) { queued = true; requestAnimationFrame(refresh); } };
+
+  tiles.forEach((tile) => {
+    const video = tile.querySelector('video');
+    if (!video) return;
+
+    // Orange play button: shown whenever the video is not playing.
+    const badge = document.createElement('span');
+    badge.className = 'play-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.innerHTML = playIcon;
+    tile.appendChild(badge);
+
+    const it = { tile, video, badge, hint: null, featured: tile.classList.contains('tile-featured'), preview: !reduceMotion, visible: false, hovered: false };
+    items.push(it);
+
+    it.sync = () => {
+      const playing = !video.paused && !video.ended;
+      badge.classList.toggle('hidden', playing);
+      if (it.hint) it.hint.classList.toggle('hidden', !(it.preview && playing));
+    };
+
+    const watch = () => ['play', 'playing', 'pause', 'ended', 'emptied'].forEach((evt) => video.addEventListener(evt, it.sync));
+
+    if (!it.preview) { watch(); it.sync(); return; }
+
+    // Preview mode: muted, looping, no controls.
+    it.hint = document.createElement('span');
+    it.hint.className = 'sound-hint hidden';
+    it.hint.setAttribute('aria-hidden', 'true');
+    it.hint.innerHTML = playIcon + '<span>Click to watch with sound</span>';
+    tile.appendChild(it.hint);
+
+    video.muted = true;
+    video.loop = true;
+    video.removeAttribute('controls');
+    tile.classList.add('is-preview');
+    tile.tabIndex = 0;
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('aria-label', 'Play this video from the start, with sound');
+    watch();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { it.visible = e.isIntersecting; });
+      queueRefresh();
+    }, { threshold: 0.4 });
+    observer.observe(tile);
+
+    if (canHover) {
+      tile.addEventListener('mouseenter', () => { it.hovered = true; queueRefresh(); });
+      tile.addEventListener('mouseleave', () => {
+        it.hovered = false;
+        if (!it.featured && it.preview) { video.pause(); video.currentTime = 0; }   // only a preview resets; a video playing with sound keeps going
+        queueRefresh();
+      });
+    }
+
+    const startFull = (e) => {
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      it.preview = false;
+      engaged = true;
+      observer.disconnect();
+      tile.removeEventListener('click', startFull);
+      tile.removeEventListener('keydown', startFull);
+      tile.classList.remove('is-preview');
+      ['tabindex', 'role', 'aria-label'].forEach((a) => tile.removeAttribute(a));
+      it.hint.remove();
+      it.hint = null;
+      video.loop = false;
+      video.muted = false;
+      video.controls = true;
+      video.currentTime = 0;
+      // Only one video with sound at a time: pause any other that is already playing with sound.
+      items.forEach((other) => { if (other !== it && !other.preview && !other.video.paused) other.video.pause(); });
+      it.fullActive = false;
+      video.addEventListener('playing', () => { if (!it.fullActive) { it.fullActive = true; fullPlaying += 1; queueRefresh(); } });
+      video.addEventListener('pause', () => { if (it.fullActive) { it.fullActive = false; fullPlaying -= 1; queueRefresh(); } });
+      safePlay(video);
+      it.sync();
+    };
+    tile.addEventListener('click', startFull);
+    tile.addEventListener('keydown', startFull);
+    it.sync();
+  });
+})();
+
+// ---------- Mission Robotics video: muted looping preview; a click restarts it from the start with sound ----------
+(() => {
+  const box = document.querySelector('.mission-video');
+  if (!box) return;
+  const video = box.querySelector('video');
+  const btn = box.querySelector('.mission-play');
+  if (!video || !btn) return;
+  const safePlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let preview = true;
+
+  // Preview: plays muted and looping while it is on screen (not at all with reduced motion)
+  let observer = null;
+  if (reduceMotion) {
+    btn.querySelector('.mission-play-label').textContent = 'Play video';
+  } else {
+    observer = new IntersectionObserver((entries) => {
+      if (!preview) return;
+      entries.forEach((e) => { if (e.isIntersecting) safePlay(); else video.pause(); });
+    }, { threshold: 0.4 });
+    observer.observe(box);
+  }
+
+  // Click: restart from the start, unmuted, with controls
+  btn.addEventListener('click', () => {
+    preview = false;
+    if (observer) observer.disconnect();
+    video.loop = false;
+    video.muted = false;
+    video.controls = true;
+    video.currentTime = 0;
+    btn.classList.add('dismissed');
+    safePlay();
+  });
+  video.addEventListener('ended', () => btn.classList.remove('dismissed'));
+})();
+
+// ---------- Project cards: the photo shows until the card scrolls into view, then it switches to a muted looping preview ----------
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.project-preview').forEach((video) => {
+    video.addEventListener('playing', () => { if (inView) video.classList.add('playing'); });
+    let inView = false;
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        inView = e.isIntersecting;
+        if (inView) { video.currentTime = 0; const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+        else { video.pause(); video.classList.remove('playing'); }   // back to the photo, so the switch catches the eye next time too
+      });
+    }, { threshold: 0.6 }).observe(video);
+  });
+})();
